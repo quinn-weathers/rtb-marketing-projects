@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Wednesday, November 18, 2026",
+            "text": "RTB · 2A DAILY INTEL · Monday, November 30, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "North Carolina's permitless-carry override did not get a vote this week; the next window is 30 November to 18 December.",
+            "text": "The Supreme Court hears the AR-15 ban cases Wednesday at 10 a.m.; Ohio SB 278 “signed” reports remain unconfirmed.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "On Tuesday the NC House took up none of the four vetoed bills on its calendar, SB 50 among them; with 117 present, 70 votes were needed and the majority had 68. Current permit rules continue for now.",
+            "text": "The Court deferred Cook County’s mootness bid until after argument, so Khaya v. Cook County is argued Wed 2 Dec (T−2). In Ohio, WTOL reports the governor is still reviewing SB 278; two outlets say it was signed, without a source.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. House Oversight hearing today on ATF out-of-business records",
-                "value": "Heat 82 ▲"
+                "title": "1. AR-15 cases: argument Wed 12/2, 10 a.m., T−2",
+                "value": "Heat 91 ▲▲"
               },
               {
-                "title": "2. SCOTUS declines Maryland sensitive-places case (Novotny)",
-                "value": "Heat 81 ▼"
+                "title": "2. Ohio SB 278: still under review; “signed” unverified",
+                "value": "Heat 85 ▲"
               },
               {
-                "title": "3. Ohio SB 214 (suppressors, SBRs) still awaits governor",
-                "value": "Heat 80 ▶"
+                "title": "3. Ohio SB 214 signed; effective in ~90 days",
+                "value": "Heat 82 ▼"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• NC: no SB 50 override vote; next window 30 Nov–18 Dec\n• Congress: Oversight hearing on ATF out-of-business records, 2pm ET\n• Texas: prefiled bills named (under-21, private sales, ERPO)\n• Gallup: 56% stricter, 27% as is, record 15% less strict",
+            "text": "• SCOTUS: AR-15 argument Wed 12/2, 10 a.m., T−2; mootness deferred\n• Ohio: SB 278 still under review per WTOL; “signed” unverified\n• N.C.: House returns today; SB 50 override not scheduled\n• Ill.: veto session resumes Tue 12/1; FOID package concurrence possible",
             "wrap": true
           }
         ],
