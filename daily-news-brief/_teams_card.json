@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Monday, November 30, 2026",
+            "text": "RTB · 2A DAILY INTEL · Tuesday, December 1, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "The Supreme Court hears the AR-15 ban cases Wednesday at 10 a.m.; Ohio SB 278 “signed” reports remain unconfirmed.",
+            "text": "The AR-15 ban cases are argued tomorrow at 10 a.m.; Black Friday-week background checks rose about 28%; Ohio SB 278 is still unsigned.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "The Court deferred Cook County’s mootness bid until after argument, so Khaya v. Cook County is argued Wed 2 Dec (T−2). In Ohio, WTOL reports the governor is still reviewing SB 278; two outlets say it was signed, without a source.",
+            "text": "Khaya v. Cook County and Grant are argued Wednesday 2 December at about 10 a.m. ET; previews say a broad ruling could also limit Congress. NSSF counts 682,308 unadjusted checks for Black Friday week, up 28% from 2025.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. AR-15 cases: argument Wed 12/2, 10 a.m., T−2",
-                "value": "Heat 91 ▲▲"
+                "title": "1. AR-15 cases argued tomorrow (Khaya v. Cook County)",
+                "value": "Heat 94 ▲▲ rising"
               },
               {
-                "title": "2. Ohio SB 278: still under review; “signed” unverified",
-                "value": "Heat 85 ▲"
+                "title": "2. Ohio SB 278: still unsigned, presentment unclear",
+                "value": "Heat 84 ▶ steady"
               },
               {
-                "title": "3. Ohio SB 214 signed; effective in ~90 days",
-                "value": "Heat 82 ▼"
+                "title": "3. Black Friday week: 682,308 checks, up 28%",
+                "value": "Heat 83 ▲▲ rising"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• SCOTUS: AR-15 argument Wed 12/2, 10 a.m., T−2; mootness deferred\n• Ohio: SB 278 still under review per WTOL; “signed” unverified\n• N.C.: House returns today; SB 50 override not scheduled\n• Ill.: veto session resumes Tue 12/1; FOID package concurrence possible",
+            "text": "• SCOTUS: AR-15 argument tomorrow, 10 a.m. ET (T-1)\n• Illinois: House back today; FOID/carry package HB 3739 could move\n• Ohio: SB 278 unsigned per The Post 12/1; may not be sent yet\n• Industry: Black Friday week 682,308 checks, +28% (NSSF)",
             "wrap": true
           }
         ],
