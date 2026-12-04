@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Thursday, December 3, 2026",
+            "text": "RTB · 2A DAILY INTEL · Friday, December 4, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "The Supreme Court looked closely divided on AR-15 bans at Wednesday's argument, and Illinois sent its FOID and non-resident carry package to the governor the same day.",
+            "text": "Virginia will stop honoring its carry-permit reciprocity agreements with 14 states after June 30, 2027, and Oregon's Supreme Court upheld most of Measure 114 the same day.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "CBS News reported two justices leaning each way and several questioning both sides' tests; a decision is expected by the end of June. Illinois HB 3739 passed the House 77-30 and goes to the governor.",
+            "text": "Virginia State Police say every valid out-of-state permit still works in Virginia through June 30, 2027; the list of states that will qualify after that has not been published. Oregon's court kept the permit-to-purchase system and 10-round magazine limit but struck the training and test requirement.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. AR-15 cases argued; Court looks closely divided",
-                "value": "Heat 98 ▲"
+                "title": "1. AR-15 cases under submission; ruling by June",
+                "value": "Heat 94 ▼"
               },
               {
-                "title": "2. Illinois HB 3739 passes 77-30, to governor",
-                "value": "Heat 82 ▲"
+                "title": "2. Virginia revokes reciprocity with 14 states",
+                "value": "Heat 92 ▲▲▲"
               },
               {
-                "title": "3. Ohio SB 278: still not reported sent to governor",
-                "value": "Heat 81 ▶"
+                "title": "3. Oregon high court upholds most of Measure 114",
+                "value": "Heat 90 ▲▲"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• SCOTUS: AR-15 cases argued; Court closely divided; ruling by end of June\n• Illinois: HB 3739 passed the House 77-30; non-resident carry, FOID changes\n• Virginia: felon gun ban ruled unconstitutional as applied (Ginevan), confirmed\n• Ohio: SB 278 still not reported sent to the governor",
+            "text": "• Va.: reciprocity with 14 states revoked; permits honored to 6/30/2027\n• Ore.: Measure 114 mostly upheld; permit and magazine limit stand\n• SCOTUS: AR-15 analysis continues; ruling expected by end of June\n• Ohio: SB 278 still pending; governor reviewing lame-duck bills",
             "wrap": true
           }
         ],
