@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Monday, December 7, 2026",
+            "text": "RTB · 2A DAILY INTEL · Tuesday, December 8, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "Virginia State Police now confirm the reciprocity change on their own site, and November background checks rose 29%.",
+            "text": "Illinois ban challengers have joined the line at the Supreme Court, asking it to hold their case until the AR-15 decision, while the Senate pushed back its funding test vote.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "Virginia's State Police page says the 14 reciprocity agreements are no longer in effect, but every state's permit is honored through June 30, 2027; a list of qualifying states comes before July 1. NSSF's adjusted November figure: 1,816,213 checks, up 29.0% year over year.",
+            "text": "Illinois rifle and magazine ban challengers filed a cert petition Friday 12/4, asking the Court to hold it until it decides the AR-15 cases. The Senate postponed Monday's stopgap test vote; funding expires Friday 12/11, with no firearm provision reported.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. Virginia reciprocity: State Police confirm 14 deals void",
-                "value": "Heat 93 ▲"
+                "title": "1. Virginia reciprocity: permits honored to 6/30/2027",
+                "value": "Heat 92 ▶ steady"
               },
               {
-                "title": "2. AR-15 cases under submission; ruling by June",
-                "value": "Heat 91 ▼"
+                "title": "2. AR-15 cases under submission; NJ petition Friday",
+                "value": "Heat 90 ▼ cooling"
               },
               {
-                "title": "3. Oregon Measure 114 mostly upheld; effect ~2028",
-                "value": "Heat 88 ▼"
+                "title": "3. Oregon Measure 114; sheriffs' enforcement statements",
+                "value": "Heat 86 ▼ cooling"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• Va.: State Police confirm deals void; all permits honored to 6/30/27\n• NSSF: November adjusted checks up 29% to 1.82 million\n• Hill: Senate stopgap test vote tonight; funding ends Fri 12/11\n• Ohio: SB 278 still with the governor, day 19 since passage",
+            "text": "• SCOTUS: Illinois ban challengers file cert petition, ask for hold\n• Hill: Senate test vote postponed; funding runs out Fri 12/11\n• Ore.: Three sheriffs won't actively pursue magazine-limit cases\n• Va.: Local TV visitor explainer; AG's office declined interview",
             "wrap": true
           }
         ],
