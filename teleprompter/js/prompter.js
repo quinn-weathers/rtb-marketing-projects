@@ -24,6 +24,9 @@ export const DEFAULTS = {
   countdown: 3,          // seconds, 0 = off
   speed: 5,
   speakerColors: true,   // color each speaker's lines ("Frank:" starts a new speaker)
+  // Colors picked by hand, by speaker name. Kept separately for dark and light backgrounds,
+  // since a color that reads well on black usually fails on white.
+  speakerOverrides: { dark: {}, light: {} },
 };
 
 // Speaker colors. Hues follow the Okabe-Ito colorblind-safe palette, adjusted so every color
@@ -44,8 +47,9 @@ export function contrast(a, b) {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 // The palette for a background. Any color under 4.5:1 on a custom background falls back to the text color.
+export const paletteMode = (bg) => (hexLum(bg) > 0.18 ? 'light' : 'dark');
 export function speakerPalette(bg, fg) {
-  const pal = hexLum(bg) > 0.18 ? SPEAKER_LIGHT : SPEAKER_DARK;
+  const pal = paletteMode(bg) === 'light' ? SPEAKER_LIGHT : SPEAKER_DARK;
   return pal.map((c) => (contrast(c, bg) >= 4.5 ? c : fg));
 }
 
@@ -129,11 +133,11 @@ export function scriptToHtml(text, wrapWords, speakers = []) {
         let i = speakers.findIndex((x) => x.key === key);
         if (i < 0) { i = speakers.length; speakers.push({ key, name: sp.name }); }
         cur = i;
-        label = `<span class="pr-name sp${i % 6}">${esc(sp.name)}</span>`;
+        label = `<span class="pr-name" style="--sp:var(--s${i})">${esc(sp.name)}</span>`;
         line = sp.rest;
       }
       const inner = withCues(line);
-      return label + (cur >= 0 && inner ? `<span class="sp sp${cur % 6}">${inner}</span>` : inner);
+      return label + (cur >= 0 && inner ? `<span class="sp" style="--sp:var(--s${cur})">${inner}</span>` : inner);
     });
     return `<p>${lines.join('<br>')}</p>`;
   }).join('');
@@ -221,10 +225,23 @@ export class Stage {
     st.setProperty('--pr-align', s.align);
     st.setProperty('--pr-case', s.uppercase ? 'uppercase' : 'none');
     st.setProperty('--pr-mx', s.marginX + '%');
-    speakerPalette(s.bgColor, s.textColor).forEach((c, i) => st.setProperty(`--sp${i}`, c));
+    this.applySpeakerColors();
     this.root.classList.toggle('pr-nospk', !s.speakerColors);
     this.marker.hidden = !s.markerOn;
     this.setMirror(this.mirrored);
+  }
+
+  // The color for speaker i: a hand-picked one for this background type, else the palette's.
+  speakerColor(i) {
+    const s = this.s, sp = this.speakers[i];
+    const ov = (s.speakerOverrides || {})[paletteMode(s.bgColor)] || {};
+    if (sp && ov[sp.key]) return ov[sp.key];
+    return speakerPalette(s.bgColor, s.textColor)[i % 6];
+  }
+
+  applySpeakerColors() {
+    if (!this.speakers) return;
+    this.speakers.forEach((x, i) => this.root.style.setProperty(`--s${i}`, this.speakerColor(i)));
   }
 
   setMirror(on) {
@@ -238,6 +255,7 @@ export class Stage {
     this.text = text || '';
     this.speakers = [];
     this.textEl.innerHTML = scriptToHtml(this.text, this.wrapWords, this.speakers);
+    this.applySpeakerColors();
     this.layout();
   }
 

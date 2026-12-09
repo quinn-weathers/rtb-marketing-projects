@@ -168,9 +168,15 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 0; }
   color: var(--a); background: var(--b); border: 1px solid rgba(255, 255, 255, 0.3); }
 .presets button:hover { border-color: rgba(255, 255, 255, 0.5); }
 
-.speakers { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; margin-bottom: 6px; background: var(--legend-bg, #000); border: 1px solid var(--hairline); border-radius: var(--radius); }
-.spk-chip { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
+.speakers { display: flex; flex-direction: column; gap: 8px; padding: 10px; margin-bottom: 6px; background: var(--legend-bg, #000); border: 1px solid var(--hairline); border-radius: var(--radius); }
+.spk-row { display: grid; grid-template-columns: minmax(0, 1fr) 52px 104px; grid-template-areas: "chip pick ratio" "chip pick reset"; align-items: center; gap: 0 10px; }
+.spk-chip { grid-area: chip; justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
   padding: 3px 10px; color: var(--legend-bg, #000); background: var(--c); border-radius: var(--radius); }
+.spk-row input[type="color"] { grid-area: pick; width: 52px; height: 40px; }
+.spk-ratio { grid-area: ratio; justify-self: stretch; font-size: 12px; padding: 2px 6px; color: #fff; background: rgba(20, 40, 58, 0.92); border-radius: var(--radius); white-space: nowrap; text-align: center; }
+.spk-ratio.low { background: #8a1c12; }
+.spk-reset { grid-area: reset; justify-self: center; font-size: 11px; padding: 2px 6px; color: #fff; background: rgba(20, 40, 58, 0.92); border-radius: var(--radius); }
 .speakers .hint { margin: 0; color: #8a96a3; }
 
 /* ---------- editor ---------- */

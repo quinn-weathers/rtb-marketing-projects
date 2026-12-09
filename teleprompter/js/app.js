@@ -1,5 +1,5 @@
 // Operator app: library, editor, style, transport. Owns the scroll state and sends it to the display window.
-import { Stage, DEFAULTS, FONTS, CHANNEL, posAt, pxPerSec, countWords, readMinutes, fmtTime, keepAwake } from './prompter.js';
+import { Stage, DEFAULTS, FONTS, CHANNEL, posAt, pxPerSec, countWords, readMinutes, fmtTime, keepAwake, contrast, paletteMode } from './prompter.js';
 import * as store from './store.js';
 import { importFiles, ACCEPT } from './import.js';
 import { ensureUnlocked, lock } from './lock.js';
@@ -16,6 +16,8 @@ const DEFAULT_SIZE = { w: 1920, h: 1080 };
 // ---------- state ----------
 let settings = { ...DEFAULTS };
 try { settings = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { /* defaults */ }
+const cleanOverrides = (o) => ({ dark: { ...((o && o.dark) || {}) }, light: { ...((o && o.light) || {}) } });
+settings.speakerOverrides = cleanOverrides(settings.speakerOverrides);
 let script = null;             // the open script record
 let scripts = [];              // library, most recently opened first
 let tr = { playing: false, pos0: 0, t0: 0, rate: 0, startAt: 0, limit: null };
@@ -457,17 +459,57 @@ function insertCue(label) {
 }
 
 // ---------- style ----------
+// WCAG contrast label for a speaker color on the current background.
+function ratioLabel(color) {
+  const r = contrast(color, settings.bgColor);
+  const grade = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'too low';
+  return { text: `${r.toFixed(1)}:1 · ${grade}`, low: r < 4.5 };
+}
+
 function renderLegend() {
   const el = $('#speakerLegend');
   if (!el) return;
   const sp = stage.speakers || [];
-  el.innerHTML = sp.length
-    ? sp.map((x, i) => `<span class="spk-chip" style="--c:var(--sp${i % 6})"></span>`).join('')
-    : '<span class="hint">No speakers found in this script.</span>';
-  $$('.spk-chip', el).forEach((c, i) => { c.textContent = sp[i].name; });
-  // Show the colors as they appear on the current background.
   el.style.setProperty('--legend-bg', settings.bgColor);
-  for (let i = 0; i < 6; i++) el.style.setProperty(`--sp${i}`, stage.root.style.getPropertyValue(`--sp${i}`));
+  const mode = paletteMode(settings.bgColor);
+  const ov = settings.speakerOverrides[mode];
+  $('#speakerMode').textContent = mode === 'light' ? 'light backgrounds' : 'dark backgrounds';
+  if (!sp.length) { el.innerHTML = '<span class="hint">No speakers found in this script.</span>'; return; }
+  el.innerHTML = sp.map((x, i) => `
+    <div class="spk-row" data-i="${i}">
+      <span class="spk-chip"></span>
+      <input type="color" aria-label="Color for ${x.name.replace(/"/g, '')}">
+      <span class="spk-ratio"></span>
+      <button class="link-btn spk-reset" type="button">Default</button>
+    </div>`).join('');
+  $$('.spk-row', el).forEach((row) => {
+    const i = Number(row.dataset.i), key = sp[i].key;
+    const chip = $('.spk-chip', row), input = $('input', row), ratio = $('.spk-ratio', row), reset = $('.spk-reset', row);
+    chip.textContent = sp[i].name;
+    const paint = () => {
+      const c = stage.speakerColor(i);
+      chip.style.setProperty('--c', c);
+      input.value = c.toLowerCase();
+      const r = ratioLabel(c);
+      ratio.textContent = r.text;
+      ratio.classList.toggle('low', r.low);
+      reset.hidden = !ov[key];
+    };
+    paint();
+    // Update in place (no re-render) so the color picker stays open while dragging.
+    input.addEventListener('input', () => {
+      ov[key] = input.value;
+      stage.applySpeakerColors();
+      sendSettings(); saveSettings();
+      paint();
+    });
+    reset.addEventListener('click', () => {
+      delete ov[key];
+      stage.applySpeakerColors();
+      sendSettings(); saveSettings();
+      paint();
+    });
+  });
 }
 
 function fillStyle() {
@@ -520,7 +562,7 @@ function bindStyle() {
     applySettings();
   });
   $('#resetStyleBtn').addEventListener('click', () => {
-    settings = { ...DEFAULTS, speed: settings.speed };
+    settings = { ...DEFAULTS, speed: settings.speed, speakerOverrides: cleanOverrides(null) };
     applySettings();
     toast('Style reset to defaults.');
   });

@@ -47,8 +47,6 @@
 }
 
 /* Speakers: each speaker's lines in their own color, with a filled name tag where they start. */
-.sp0 { --sp: var(--sp0); } .sp1 { --sp: var(--sp1); } .sp2 { --sp: var(--sp2); }
-.sp3 { --sp: var(--sp3); } .sp4 { --sp: var(--sp4); } .sp5 { --sp: var(--sp5); }
 .pr-text .sp { color: var(--sp); }
 .pr-name {
   display: inline-block;
