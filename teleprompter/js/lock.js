@@ -3,7 +3,7 @@
 //
 // To change the password, put the SHA-256 of 'rtb-teleprompter:' + the new password below
 // (see README.md in this folder for the one-line command).
-export const LOCK_HASH = '43f5f5c1e0e5a69288d6668d7300ba4671729de6de65d05bd2b1284b9ab90255';
+export const LOCK_HASH = '13566afd51460db216917a679519114939748e00b15d39aacde9a27d97216ef3';
 const KEY = 'rtbtp-unlock';
 
 async function sha256(text) {
