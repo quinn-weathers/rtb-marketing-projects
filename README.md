@@ -16,6 +16,7 @@ The home page (`index.html`) is a simple hub that links out to each tool below.
 | UTM builder | `/social-media-utm.html` | Builds UTM-tagged campaign links for the team and logs them to `utm-log.json`. |
 | Share on social | `/share-on-social.html` | Ready-to-post social copy feed. |
 | HubSpot Academy | `/hubspot-academy.html` | 26-week team HubSpot Academy curriculum. Team progress is saved to `hubspot-academy-progress.json`. |
+| Teleprompter | `/teleprompter/` | Password-locked teleprompter for iPad and desktop: TXT/DOCX import, speed/style controls, and a separate display window for an external monitor. See `teleprompter/README.md`. |
 
 > `RTB Social Media UTM Dashboard.html` is an older duplicate of the UTM builder, kept in case its link was shared previously. `social-media-utm.html` is the current one.
 
