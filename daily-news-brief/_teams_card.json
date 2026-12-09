@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Tuesday, December 8, 2026",
+            "text": "RTB · 2A DAILY INTEL · Wednesday, December 9, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "Illinois ban challengers have joined the line at the Supreme Court, asking it to hold their case until the AR-15 decision, while the Senate pushed back its funding test vote.",
+            "text": "The full Ninth Circuit upheld California’s open-carry limits 9–2, and Ohio’s carry-at-18 bill now has a firm Saturday deadline.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "Illinois rifle and magazine ban challengers filed a cert petition Friday 12/4, asking the Court to hold it until it decides the AR-15 cases. The Senate postponed Monday's stopgap test vote; funding expires Friday 12/11, with no firearm provision reported.",
+            "text": "On Dec. 8 the en banc Ninth Circuit ruled 9–2 in Baird v. Bonta that California may bar open carry in counties of 200,000+ because it allows licensed concealed carry; the plaintiff plans a Supreme Court petition. Ohio SB 278 was sent to the governor Dec. 1; he must act by Saturday, Dec. 12.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. Virginia reciprocity: permits honored to 6/30/2027",
-                "value": "Heat 92 ▶ steady"
+                "title": "1. Ninth Circuit en banc upholds California open-carry limits",
+                "value": "Heat 93 ▲"
               },
               {
-                "title": "2. AR-15 cases under submission; NJ petition Friday",
-                "value": "Heat 90 ▼ cooling"
+                "title": "2. Virginia reciprocity: permits honored to 6/30/2027",
+                "value": "Heat 91 ▶"
               },
               {
-                "title": "3. Oregon Measure 114; sheriffs' enforcement statements",
-                "value": "Heat 86 ▼ cooling"
+                "title": "3. AR-15 cases under submission; Davenport conference Fri",
+                "value": "Heat 89 ▼"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• SCOTUS: Illinois ban challengers file cert petition, ask for hold\n• Hill: Senate test vote postponed; funding runs out Fri 12/11\n• Ore.: Three sheriffs won't actively pursue magazine-limit cases\n• Va.: Local TV visitor explainer; AG's office declined interview",
+            "text": "• 9th Cir. en banc upholds California open-carry limits 9–2; cert planned\n• Ohio SB 278 deadline Sat 12/12; override session 12/16\n• SCOTUS denies Daniel Defense appeal (12/7); ad suit continues\n• Senate stopgap test vote today; bill runs to 3/19/2027",
             "wrap": true
           }
         ],
