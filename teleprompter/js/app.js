@@ -239,7 +239,11 @@ document.addEventListener('fullscreenchange', onFsChange);
 document.addEventListener('webkitfullscreenchange', onFsChange);
 
 // ---------- display window ----------
+const isIPad = () => /iPad/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+
 async function openDisplay() {
+  // Already open and linked: don't re-open it, which on iPad can pull the window off the monitor.
+  if (display.connected) { toast(`The display window is already connected (${display.w}×${display.h}).`); return; }
   let features = 'popup=yes,width=1280,height=720';
   if ('getScreenDetails' in window) {
     try {
@@ -250,6 +254,7 @@ async function openDisplay() {
   }
   const w = window.open('display.html', 'rtb-prompter-display', features);
   if (!w) toast('The browser blocked the new window. Allow pop-ups for this site and try again.', 4500);
+  else if (isIPad()) toast('Display window opened in a new tab. Move it to the monitor once and leave it open: it reconnects on its own next time.', 7000);
   else toast('Display window opened. Move it to the monitor.');
 }
 
@@ -316,6 +321,7 @@ document.addEventListener('keydown', (e) => {
 function setScriptOnStage() {
   stage.setText(script ? script.body : '');
   words = $$('.w', stage.textEl).map((el) => norm(el.textContent));
+  renderLegend();
   stage.setMessage(script && script.body.trim() ? '' : (script ? 'This script is empty. Add text on the Edit tab.' : 'Open a script from the Scripts tab, or import one.'));
 }
 
@@ -451,6 +457,19 @@ function insertCue(label) {
 }
 
 // ---------- style ----------
+function renderLegend() {
+  const el = $('#speakerLegend');
+  if (!el) return;
+  const sp = stage.speakers || [];
+  el.innerHTML = sp.length
+    ? sp.map((x, i) => `<span class="spk-chip" style="--c:var(--sp${i % 6})"></span>`).join('')
+    : '<span class="hint">No speakers found in this script.</span>';
+  $$('.spk-chip', el).forEach((c, i) => { c.textContent = sp[i].name; });
+  // Show the colors as they appear on the current background.
+  el.style.setProperty('--legend-bg', settings.bgColor);
+  for (let i = 0; i < 6; i++) el.style.setProperty(`--sp${i}`, stage.root.style.getPropertyValue(`--sp${i}`));
+}
+
 function fillStyle() {
   for (const el of $$('[data-set]')) {
     const k = el.dataset.set;
@@ -473,6 +492,7 @@ function applySettings() {
   sendSettings();
   saveSettings();
   fillStyle();
+  renderLegend();
 }
 
 function bindStyle() {
@@ -494,8 +514,9 @@ function bindStyle() {
   }
   $('#presets').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    const [fg, bg] = b.dataset.preset.split(',');
+    const [fg, bg, cue] = b.dataset.preset.split(',');
     settings.textColor = fg; settings.bgColor = bg;
+    if (cue) settings.cueColor = cue; // cue colors chosen for 7:1 contrast on that background
     applySettings();
   });
   $('#resetStyleBtn').addEventListener('click', () => {

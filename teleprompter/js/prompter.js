@@ -23,7 +23,42 @@ export const DEFAULTS = {
   mirrorV: false,
   countdown: 3,          // seconds, 0 = off
   speed: 5,
+  speakerColors: true,   // color each speaker's lines ("Frank:" starts a new speaker)
 };
+
+// Speaker colors. Hues follow the Okabe-Ito colorblind-safe palette, adjusted so every color
+// meets WCAG AAA (7:1 or better) on its background: DARK on black, LIGHT on white.
+// Neighbors in each list also differ in lightness, not hue alone.
+export const SPEAKER_DARK = ['#F0E442', '#56B4E9', '#5FE0B5', '#E69F00', '#F2A1CB', '#B9A7FF'];
+export const SPEAKER_LIGHT = ['#004F87', '#8A4500', '#005C43', '#8E2A6B', '#A3001B', '#4B3A99'];
+
+function hexLum(hex) {
+  const h = String(hex).replace('#', '');
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h.slice(0, 6);
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+export function contrast(a, b) {
+  const la = hexLum(a), lb = hexLum(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+// The palette for a background. Any color under 4.5:1 on a custom background falls back to the text color.
+export function speakerPalette(bg, fg) {
+  const pal = hexLum(bg) > 0.18 ? SPEAKER_LIGHT : SPEAKER_DARK;
+  return pal.map((c) => (contrast(c, bg) >= 4.5 ? c : fg));
+}
+
+// "Frank:", "FRANK:", "Dr. Smith:", "Host 2:" at the start of a line starts a new speaker.
+const SPEAKER_RE = /^\s*([A-Z][A-Za-z.'\u2019-]*(?: [A-Z][A-Za-z.'\u2019-]*){0,2}(?: \d{1,2})?)\s*:(?!\/\/)\s*(.*)$/;
+const NOT_SPEAKERS = new Set(['note', 'notes', 'tip', 'example', 'step', 'cue', 'warning', 'disclaimer', 'ps', 're', 'subject', 'title', 'scene', 'shot', 'vo', 'v.o.', 'sfx', 'music']);
+export function parseSpeaker(line) {
+  const m = SPEAKER_RE.exec(line);
+  if (!m || m[1].length > 28) return null;
+  const name = m[1].trim();
+  if (NOT_SPEAKERS.has(name.toLowerCase())) return null;
+  return { name, rest: m[2] };
+}
 
 export const FONTS = {
   Roboto: "'Roboto', Arial, sans-serif",
@@ -66,24 +101,39 @@ export function fmtTime(sec) {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
-export function scriptToHtml(text, wrapWords) {
+export function scriptToHtml(text, wrapWords, speakers = []) {
   let wi = 0;
-  const words = (s) => {
-    if (!wrapWords) return esc(s);
-    return s.split(/(\s+)/).map((tok) => (tok.trim() ? `<span class="w" data-w="${wi++}">${esc(tok)}</span>` : esc(tok))).join('');
+  const words = (str) => {
+    if (!wrapWords) return esc(str);
+    return str.split(/(\s+)/).map((tok) => (tok.trim() ? `<span class="w" data-w="${wi++}">${esc(tok)}</span>` : esc(tok))).join('');
+  };
+  const withCues = (line) => {
+    let out = '', last = 0;
+    line.replace(CUE_RE, (m, cue, idx) => {
+      out += words(line.slice(last, idx));
+      out += `<span class="pr-cue">${esc(cue.trim())}</span>`;
+      last = idx + m.length;
+      return m;
+    });
+    return out + words(line.slice(last));
   };
   const body = normalizeText(text);
   if (!body) return '';
+  let cur = -1; // current speaker index, carried across paragraphs until the next name
   return body.split(/\n{2,}/).map((p) => {
     const lines = p.split('\n').map((line) => {
-      let out = '', last = 0;
-      line.replace(CUE_RE, (m, cue, idx) => {
-        out += words(line.slice(last, idx));
-        out += `<span class="pr-cue">${esc(cue.trim())}</span>`;
-        last = idx + m.length;
-        return m;
-      });
-      return out + words(line.slice(last));
+      const sp = parseSpeaker(line);
+      let label = '';
+      if (sp) {
+        const key = sp.name.toLowerCase().replace(/\s+/g, ' ');
+        let i = speakers.findIndex((x) => x.key === key);
+        if (i < 0) { i = speakers.length; speakers.push({ key, name: sp.name }); }
+        cur = i;
+        label = `<span class="pr-name sp${i % 6}">${esc(sp.name)}</span>`;
+        line = sp.rest;
+      }
+      const inner = withCues(line);
+      return label + (cur >= 0 && inner ? `<span class="sp sp${cur % 6}">${inner}</span>` : inner);
     });
     return `<p>${lines.join('<br>')}</p>`;
   }).join('');
@@ -128,6 +178,7 @@ export class Stage {
     this.w = 1920; this.h = 1080;
     this.s = { ...DEFAULTS };
     this.text = '';
+    this.speakers = [];
     this.max = 0;
     this.pos = -1;
     this.mirrored = false;
@@ -170,6 +221,8 @@ export class Stage {
     st.setProperty('--pr-align', s.align);
     st.setProperty('--pr-case', s.uppercase ? 'uppercase' : 'none');
     st.setProperty('--pr-mx', s.marginX + '%');
+    speakerPalette(s.bgColor, s.textColor).forEach((c, i) => st.setProperty(`--sp${i}`, c));
+    this.root.classList.toggle('pr-nospk', !s.speakerColors);
     this.marker.hidden = !s.markerOn;
     this.setMirror(this.mirrored);
   }
@@ -183,7 +236,8 @@ export class Stage {
 
   setText(text) {
     this.text = text || '';
-    this.textEl.innerHTML = scriptToHtml(this.text, this.wrapWords);
+    this.speakers = [];
+    this.textEl.innerHTML = scriptToHtml(this.text, this.wrapWords, this.speakers);
     this.layout();
   }
 
