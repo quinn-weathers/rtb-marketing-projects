@@ -1,0 +1,79 @@
+/* The reading surface, shared by the operator preview, clean prompt mode and the display window.
+   Plain on purpose: no branding here. All values come from the Style settings. */
+.pr-stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--pr-bg, #000);
+  color: var(--pr-fg, #fff);
+  transform-origin: 0 0;
+  -webkit-user-select: none;
+  user-select: none;
+  contain: layout paint;
+}
+.pr-flip { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.pr-scroll { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+.pr-text {
+  position: relative;
+  box-sizing: border-box;
+  padding-left: var(--pr-mx, 10%);
+  padding-right: var(--pr-mx, 10%);
+  font-family: var(--pr-font, 'Roboto', Arial, sans-serif);
+  font-size: var(--pr-size, 72px);
+  line-height: var(--pr-lh, 1.45);
+  font-weight: var(--pr-weight, 500);
+  letter-spacing: var(--pr-ls, 0);
+  text-align: var(--pr-align, left);
+  text-transform: var(--pr-case, none);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.pr-text p { margin: 0 0 0.6em; }
+.pr-text p:last-child { margin-bottom: 0; }
+.pr-cue {
+  display: inline-block;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  font-weight: 600;
+  font-size: 0.5em;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: var(--pr-cue, #e37d3d);
+  border: 0.12em solid var(--pr-cue, #e37d3d);
+  border-radius: 1px;
+  padding: 0.12em 0.5em;
+  margin: 0 0.15em;
+}
+
+/* Reading line: arrows in both side margins plus a faint line. */
+.pr-marker { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; }
+.pr-marker[hidden] { display: none; }
+.pr-marker b {
+  position: absolute; left: 0; right: 0; top: -1px; height: 2px;
+  background: var(--pr-marker, #da291c); opacity: 0.35;
+}
+.pr-marker i {
+  position: absolute; top: calc(var(--pr-size, 72px) * -0.28); width: 0; height: 0;
+  border-top: calc(var(--pr-size, 72px) * 0.28) solid transparent;
+  border-bottom: calc(var(--pr-size, 72px) * 0.28) solid transparent;
+}
+.pr-marker i.l { left: 0; border-left: calc(var(--pr-size, 72px) * 0.42) solid var(--pr-marker, #da291c); }
+.pr-marker i.r { right: 0; border-right: calc(var(--pr-size, 72px) * 0.42) solid var(--pr-marker, #da291c); }
+
+.pr-countdown {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.55); pointer-events: none;
+}
+.pr-countdown[hidden] { display: none; }
+.pr-countdown span {
+  font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700;
+  font-size: 40vmin; font-size: calc(var(--pr-size, 72px) * 4); line-height: 1; color: #fff;
+}
+
+.pr-msg {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 10%; font-family: 'Roboto', Arial, sans-serif; font-size: 44px; line-height: 1.4; color: #8a96a3;
+  pointer-events: none;
+}
+.pr-msg[hidden] { display: none; }

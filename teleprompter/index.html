@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14283a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teleprompter">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>RTB Teleprompter</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/rtb-bear-shield.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/prompter.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="M5 4h14M12 20V9M7 13l5-5 5 5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-pgup" viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M7 18l5-5 5 5"/></symbol>
+    <symbol id="i-pgdn" viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 12l5 5 5-5"/></symbol>
+    <symbol id="i-cue-prev" viewBox="0 0 24 24"><path d="M6 21V4h10l-2 4 2 4H6"/><path d="M19 9v10"/></symbol>
+    <symbol id="i-cue-next" viewBox="0 0 24 24"><path d="M6 21V4h10l-2 4 2 4H6"/><path d="M17 16l2 3 2-3"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-new" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <img class="logo" src="img/rtb-logo-dark-bg.png" alt="Right To Bear">
+    <div class="app-name">Teleprompter</div>
+    <div class="now" id="nowTitle">No script loaded</div>
+    <div class="top-actions">
+      <span class="pill" id="displayPill"><i class="dot"></i><span>No display window</span></span>
+      <button class="btn secondary sm" id="openDisplayBtn" title="Open the display window"><svg class="ic"><use href="#i-monitor"/></svg><span>Display window</span></button>
+      <button class="btn secondary sm" id="cleanBtn" title="Clean prompt mode (full screen)"><svg class="ic"><use href="#i-full"/></svg><span>Clean prompt</span></button>
+      <button class="icon-btn" id="lockBtn" title="Lock this device" aria-label="Lock this device"><svg class="ic"><use href="#i-lock"/></svg></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel" aria-label="Scripts and settings">
+      <nav class="tabs" role="tablist">
+        <button role="tab" class="tab" data-tab="scripts" aria-selected="true">Scripts</button>
+        <button role="tab" class="tab" data-tab="edit" aria-selected="false">Edit</button>
+        <button role="tab" class="tab" data-tab="style" aria-selected="false">Style</button>
+        <button role="tab" class="tab" data-tab="output" aria-selected="false">Output</button>
+      </nav>
+
+      <!-- SCRIPTS -->
+      <section class="pane" data-pane="scripts">
+        <div class="pane-actions">
+          <button class="btn secondary sm" id="newBtn"><svg class="ic"><use href="#i-new"/></svg><span>New script</span></button>
+          <label class="btn secondary sm" for="importInput"><svg class="ic"><use href="#i-upload"/></svg><span>Import TXT / DOCX</span></label>
+          <input id="importInput" type="file" multiple hidden>
+        </div>
+        <div class="drop" id="dropZone">Drop TXT or DOCX files here</div>
+        <h2 class="pane-h">Recent scripts</h2>
+        <ul class="script-list" id="scriptList"></ul>
+        <p class="empty" id="listEmpty" hidden>No scripts yet. Import a TXT or DOCX file, or start a new script.</p>
+        <div class="fineprint">
+          Scripts are saved in this browser on this device only. They don't sync to other devices.
+          <div class="backup-row">
+            <button class="link-btn" id="exportBtn"><svg class="ic"><use href="#i-download"/></svg>Back up all scripts</button>
+            <label class="link-btn" for="restoreInput"><svg class="ic"><use href="#i-upload"/></svg>Restore a backup</label>
+            <input id="restoreInput" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDIT -->
+      <section class="pane" data-pane="edit" hidden>
+        <div id="editEmpty" class="empty">Open or create a script to edit it.</div>
+        <div id="editor" hidden>
+          <label class="field-l" for="titleInput">Title</label>
+          <input id="titleInput" type="text" maxlength="120">
+          <div class="cue-row">
+            <span class="field-l">Insert cue</span>
+            <button class="chip" data-cue="PAUSE">Pause</button>
+            <button class="chip" data-cue="BREATHE">Breathe</button>
+            <button class="chip" data-cue="SLOW DOWN">Slow down</button>
+            <button class="chip" data-cue="B-ROLL">B-roll</button>
+            <button class="chip" data-cue="LOOK AT CAMERA">Look at camera</button>
+            <button class="chip" data-cue="">Custom…</button>
+          </div>
+          <textarea id="bodyInput" spellcheck="true" placeholder="Type or paste the script here. Leave a blank line between paragraphs. Put cues in square brackets, like [PAUSE]."></textarea>
+          <div class="edit-meta"><span id="wordCount">0 words</span><span id="readTime">~0:00 at 150 wpm</span><span id="saveState"></span></div>
+          <div class="pane-actions">
+            <button class="btn secondary sm danger" id="deleteBtn"><svg class="ic"><use href="#i-trash"/></svg><span>Delete script</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STYLE -->
+      <section class="pane" data-pane="style" hidden>
+        <h2 class="pane-h">Text</h2>
+        <div class="grid2">
+          <div class="field"><label class="field-l" for="s-fontFamily">Font</label>
+            <select id="s-fontFamily" data-set="fontFamily"></select></div>
+          <div class="field"><label class="field-l" for="s-fontWeight">Weight</label>
+            <select id="s-fontWeight" data-set="fontWeight" data-num>
+              <option value="400">Regular</option><option value="500">Medium</option><option value="700">Bold</option>
+            </select></div>
+        </div>
+        <div class="field"><label class="field-l" for="s-fontSize">Size <output data-out="fontSize"></output></label>
+          <input id="s-fontSize" type="range" min="24" max="220" step="2" data-set="fontSize" data-num></div>
+        <div class="field"><label class="field-l" for="s-lineHeight">Line spacing <output data-out="lineHeight"></output></label>
+          <input id="s-lineHeight" type="range" min="1" max="2.4" step="0.05" data-set="lineHeight" data-num></div>
+        <div class="field"><label class="field-l" for="s-letterSpacing">Letter spacing <output data-out="letterSpacing"></output></label>
+          <input id="s-letterSpacing" type="range" min="-0.02" max="0.15" step="0.01" data-set="letterSpacing" data-num></div>
+        <div class="grid2">
+          <div class="field"><span class="field-l">Alignment</span>
+            <div class="seg" data-seg="align"><button data-v="left">Left</button><button data-v="center">Center</button></div></div>
+          <div class="field"><span class="field-l">All caps</span>
+            <label class="switch"><input type="checkbox" data-set="uppercase"><span></span></label></div>
+        </div>
+
+        <h2 class="pane-h">Colors</h2>
+        <div class="presets" id="presets">
+          <button data-preset="#ffffff,#000000" style="--a:#ffffff;--b:#000000">White on black</button>
+          <button data-preset="#ffe14d,#000000" style="--a:#ffe14d;--b:#000000">Yellow on black</button>
+          <button data-preset="#7dff8a,#000000" style="--a:#7dff8a;--b:#000000">Green on black</button>
+          <button data-preset="#000000,#ffffff" style="--a:#000000;--b:#ffffff">Black on white</button>
+          <button data-preset="#ffffff,#14283a" style="--a:#ffffff;--b:#14283a">White on navy</button>
+        </div>
+        <div class="grid3">
+          <div class="field"><label class="field-l" for="s-textColor">Text</label><input id="s-textColor" type="color" data-set="textColor"></div>
+          <div class="field"><label class="field-l" for="s-bgColor">Background</label><input id="s-bgColor" type="color" data-set="bgColor"></div>
+          <div class="field"><label class="field-l" for="s-cueColor">Cues</label><input id="s-cueColor" type="color" data-set="cueColor"></div>
+        </div>
+
+        <h2 class="pane-h">Margins</h2>
+        <div class="field"><label class="field-l" for="s-marginX">Side margins <output data-out="marginX"></output></label>
+          <input id="s-marginX" type="range" min="0" max="35" step="1" data-set="marginX" data-num></div>
+
+        <h2 class="pane-h">Reading line</h2>
+        <div class="grid2">
+          <div class="field"><span class="field-l">Show marker</span>
+            <label class="switch"><input type="checkbox" data-set="markerOn"><span></span></label></div>
+          <div class="field"><label class="field-l" for="s-markerColor">Marker color</label><input id="s-markerColor" type="color" data-set="markerColor"></div>
+        </div>
+        <div class="field"><label class="field-l" for="s-markerPos">Position from top <output data-out="markerPos"></output></label>
+          <input id="s-markerPos" type="range" min="10" max="70" step="1" data-set="markerPos" data-num></div>
+
+        <h2 class="pane-h">Start and mirror</h2>
+        <div class="field"><span class="field-l">Countdown before scrolling</span>
+          <div class="seg" data-seg="countdown" data-num><button data-v="0">Off</button><button data-v="3">3 s</button><button data-v="5">5 s</button><button data-v="10">10 s</button></div></div>
+        <div class="grid2">
+          <div class="field"><span class="field-l">Mirror left–right</span>
+            <label class="switch"><input type="checkbox" data-set="mirrorH"><span></span></label></div>
+          <div class="field"><span class="field-l">Flip upside down</span>
+            <label class="switch"><input type="checkbox" data-set="mirrorV"><span></span></label></div>
+        </div>
+        <p class="hint">Mirroring applies to the display window and clean prompt mode, for use with teleprompter glass. This preview stays readable.</p>
+        <div class="pane-actions"><button class="btn secondary sm" id="resetStyleBtn">Reset to defaults</button></div>
+      </section>
+
+      <!-- OUTPUT -->
+      <section class="pane" data-pane="output" hidden>
+        <h2 class="pane-h">External monitor</h2>
+        <div class="status-line" id="outputStatus"></div>
+        <div class="pane-actions">
+          <button class="btn secondary sm" id="openDisplayBtn2"><svg class="ic"><use href="#i-monitor"/></svg><span>Open display window</span></button>
+          <button class="btn secondary sm" id="cleanBtn2"><svg class="ic"><use href="#i-full"/></svg><span>Clean prompt mode</span></button>
+        </div>
+
+        <h3 class="sub-h">iPad with Stage Manager (recommended)</h3>
+        <ol class="steps">
+          <li>Open this app in <b>Safari</b>, not from the Home Screen icon. The two windows can only talk to each other inside Safari.</li>
+          <li>Turn on Stage Manager (Control Center) and plug in the HDMI adapter. The monitor should act as a second screen, not a mirror.</li>
+          <li>Tap <b>Display window</b>. Safari opens it in a new tab: press and hold that tab, choose <b>Move to New Window</b>, then drag the window onto the monitor and maximize it.</li>
+          <li>The status at the top reads <b>Display connected</b> when it's working. Run everything from this screen.</li>
+          <li>Set Settings › Display &amp; Brightness › Auto-Lock to <b>Never</b> for the shoot. Screens are also kept awake while prompting.</li>
+        </ol>
+
+        <h3 class="sub-h">If Stage Manager misbehaves</h3>
+        <p class="hint">Use <b>Clean prompt</b>: the iPad mirrors to the monitor and shows only the script. Drive it with a Bluetooth keyboard or clicker. Tap the screen to play or pause; press and hold to exit.</p>
+
+        <h3 class="sub-h">Desktop (Chrome or Edge)</h3>
+        <p class="hint">Click <b>Display window</b>. If the browser asks to manage windows, allow it and the window opens on the second screen. Double-click the display window to make it full screen.</p>
+
+        <h3 class="sub-h">Keyboard and clicker</h3>
+        <table class="keys">
+          <tr><td><kbd>Space</kbd> <kbd>B</kbd> <kbd>.</kbd></td><td>Play / pause</td></tr>
+          <tr><td><kbd>→</kbd> <kbd>Page Down</kbd></td><td>Faster</td></tr>
+          <tr><td><kbd>←</kbd> <kbd>Page Up</kbd></td><td>Slower</td></tr>
+          <tr><td><kbd>↓</kbd> <kbd>↑</kbd></td><td>Nudge one line</td></tr>
+          <tr><td><kbd>]</kbd> <kbd>[</kbd></td><td>Next / previous cue</td></tr>
+          <tr><td><kbd>Home</kbd></td><td>Back to the top</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Leave clean prompt mode</td></tr>
+        </table>
+        <p class="hint">Most presentation clickers send Page Up / Page Down (speed) and B or . (play / pause).</p>
+
+        <h3 class="sub-h">Keep your scripts</h3>
+        <p class="hint">Safari can clear saved data for a site that hasn't been opened in 7 days. Use <b>Back up all scripts</b> on the Scripts tab now and then, or simply re-import the files.</p>
+      </section>
+    </aside>
+
+    <section class="stage-col">
+      <div class="preview" id="preview">
+        <div id="stage"></div>
+        <div class="clean-hint" id="cleanHint">Tap: play / pause · Press and hold: exit</div>
+      </div>
+
+      <div class="transport" id="transport">
+        <div class="scrub">
+          <span class="t" id="tElapsed">0:00</span>
+          <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Position in script">
+          <span class="t" id="tLeft">0:00 left</span>
+        </div>
+        <div class="controls">
+          <div class="group">
+            <button class="icon-btn" id="topBtn" title="Back to top (Home)" aria-label="Back to top"><svg class="ic"><use href="#i-top"/></svg></button>
+            <button class="icon-btn" id="pgUpBtn" title="Back one screen" aria-label="Back one screen"><svg class="ic"><use href="#i-pgup"/></svg></button>
+            <button class="icon-btn" id="cuePrevBtn" title="Previous cue ([)" aria-label="Previous cue"><svg class="ic"><use href="#i-cue-prev"/></svg></button>
+          </div>
+          <button class="play" id="playBtn" aria-label="Play"><svg class="ic"><use href="#i-play"/></svg><span>Play</span></button>
+          <div class="group">
+            <button class="icon-btn" id="cueNextBtn" title="Next cue (])" aria-label="Next cue"><svg class="ic"><use href="#i-cue-next"/></svg></button>
+            <button class="icon-btn" id="pgDnBtn" title="Forward one screen" aria-label="Forward one screen"><svg class="ic"><use href="#i-pgdn"/></svg></button>
+            <button class="icon-btn toggle" id="voiceBtn" title="Voice-follow (beta)" aria-label="Voice-follow" aria-pressed="false"><svg class="ic"><use href="#i-mic"/></svg></button>
+          </div>
+          <div class="speed">
+            <span class="speed-l">Speed</span>
+            <button class="icon-btn" id="slowerBtn" aria-label="Slower"><svg class="ic"><use href="#i-minus"/></svg></button>
+            <output class="speed-v" id="speedVal">5.0</output>
+            <button class="icon-btn" id="fasterBtn" aria-label="Faster"><svg class="ic"><use href="#i-plus"/></svg></button>
+            <input type="range" id="speedRange" min="0.5" max="20" step="0.5" aria-label="Speed">
+          </div>
+        </div>
+        <div class="voice-status" id="voiceStatus" hidden></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
