@@ -168,6 +168,11 @@ input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 0; }
   color: var(--a); background: var(--b); border: 1px solid rgba(255, 255, 255, 0.3); }
 .presets button:hover { border-color: rgba(255, 255, 255, 0.5); }
 
+.speakers { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; margin-bottom: 6px; background: var(--legend-bg, #000); border: 1px solid var(--hairline); border-radius: var(--radius); }
+.spk-chip { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 10px; color: var(--legend-bg, #000); background: var(--c); border-radius: var(--radius); }
+.speakers .hint { margin: 0; color: #8a96a3; }
+
 /* ---------- editor ---------- */
 #titleInput { font-weight: 700; margin-bottom: 14px; }
 .cue-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }

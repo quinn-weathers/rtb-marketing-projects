@@ -101,7 +101,7 @@
             <button class="chip" data-cue="LOOK AT CAMERA">Look at camera</button>
             <button class="chip" data-cue="">Custom…</button>
           </div>
-          <textarea id="bodyInput" spellcheck="true" placeholder="Type or paste the script here. Leave a blank line between paragraphs. Put cues in square brackets, like [PAUSE]."></textarea>
+          <textarea id="bodyInput" spellcheck="true" placeholder="Type or paste the script here. Leave a blank line between paragraphs. Put cues in square brackets, like [PAUSE]. Start a line with a name and a colon, like Frank:, to color that speaker's lines."></textarea>
           <div class="edit-meta"><span id="wordCount">0 words</span><span id="readTime">~0:00 at 150 wpm</span><span id="saveState"></span></div>
           <div class="pane-actions">
             <button class="btn secondary sm danger" id="deleteBtn"><svg class="ic"><use href="#i-trash"/></svg><span>Delete script</span></button>
@@ -135,17 +135,23 @@
 
         <h2 class="pane-h">Colors</h2>
         <div class="presets" id="presets">
-          <button data-preset="#ffffff,#000000" style="--a:#ffffff;--b:#000000">White on black</button>
-          <button data-preset="#ffe14d,#000000" style="--a:#ffe14d;--b:#000000">Yellow on black</button>
-          <button data-preset="#7dff8a,#000000" style="--a:#7dff8a;--b:#000000">Green on black</button>
-          <button data-preset="#000000,#ffffff" style="--a:#000000;--b:#ffffff">Black on white</button>
-          <button data-preset="#ffffff,#14283a" style="--a:#ffffff;--b:#14283a">White on navy</button>
+          <button data-preset="#ffffff,#000000,#e37d3d" style="--a:#ffffff;--b:#000000">White on black</button>
+          <button data-preset="#ffe14d,#000000,#e37d3d" style="--a:#ffe14d;--b:#000000">Yellow on black</button>
+          <button data-preset="#7dff8a,#000000,#e37d3d" style="--a:#7dff8a;--b:#000000">Green on black</button>
+          <button data-preset="#000000,#ffffff,#8F3F00" style="--a:#000000;--b:#ffffff">Black on white</button>
+          <button data-preset="#ffffff,#14283a,#e37d3d" style="--a:#ffffff;--b:#14283a">White on navy</button>
         </div>
         <div class="grid3">
           <div class="field"><label class="field-l" for="s-textColor">Text</label><input id="s-textColor" type="color" data-set="textColor"></div>
           <div class="field"><label class="field-l" for="s-bgColor">Background</label><input id="s-bgColor" type="color" data-set="bgColor"></div>
           <div class="field"><label class="field-l" for="s-cueColor">Cues</label><input id="s-cueColor" type="color" data-set="cueColor"></div>
         </div>
+
+        <h2 class="pane-h">Speakers</h2>
+        <div class="field"><span class="field-l">Color each speaker</span>
+          <label class="switch"><input type="checkbox" data-set="speakerColors"><span></span></label></div>
+        <div class="speakers" id="speakerLegend"></div>
+        <p class="hint">A line that starts with a name and a colon, like <b>Frank:</b> or <b>SARAH:</b>, starts a new speaker. Their lines keep that color until the next name. Colors meet WCAG AAA contrast (7:1 or better) on black and on white, and use colorblind-safe hues.</p>
 
         <h2 class="pane-h">Margins</h2>
         <div class="field"><label class="field-l" for="s-marginX">Side margins <output data-out="marginX"></output></label>
@@ -186,7 +192,8 @@
         <ol class="steps">
           <li>Open this app in <b>Safari</b>, not from the Home Screen icon. The two windows can only talk to each other inside Safari.</li>
           <li>Turn on Stage Manager (Control Center) and plug in the HDMI adapter. The monitor should act as a second screen, not a mirror.</li>
-          <li>Tap <b>Display window</b>. Safari opens it in a new tab: press and hold that tab, choose <b>Move to New Window</b>, then drag the window onto the monitor and maximize it.</li>
+          <li>Tap <b>Display window</b>. Safari opens it in a new tab: press and hold that tab, choose <b>Move to New Window</b>, then move that window onto the monitor and maximize it.</li>
+          <li><b>Leave the display window open between shoots.</b> It reconnects on its own whenever this screen is open, so you only move it once. Tapping <b>Display window</b> again won't pull it back while it's connected.</li>
           <li>The status at the top reads <b>Display connected</b> when it's working. Run everything from this screen.</li>
           <li>Set Settings › Display &amp; Brightness › Auto-Lock to <b>Never</b> for the shoot. Screens are also kept awake while prompting.</li>
         </ol>

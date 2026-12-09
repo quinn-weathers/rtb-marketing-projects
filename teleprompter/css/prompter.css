@@ -46,6 +46,29 @@
   margin: 0 0.15em;
 }
 
+/* Speakers: each speaker's lines in their own color, with a filled name tag where they start. */
+.sp0 { --sp: var(--sp0); } .sp1 { --sp: var(--sp1); } .sp2 { --sp: var(--sp2); }
+.sp3 { --sp: var(--sp3); } .sp4 { --sp: var(--sp4); } .sp5 { --sp: var(--sp5); }
+.pr-text .sp { color: var(--sp); }
+.pr-name {
+  display: inline-block;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  font-weight: 600;
+  font-size: 0.5em;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: var(--pr-bg, #000);
+  background: var(--sp);
+  border: 0.12em solid var(--sp);
+  border-radius: 1px;
+  padding: 0.12em 0.5em;
+  margin: 0 0.35em 0 0;
+}
+.pr-nospk .pr-text .sp { color: inherit; }
+.pr-nospk .pr-name { color: var(--pr-fg, #fff); background: transparent; border-color: currentColor; }
+
 /* Reading line: arrows in both side margins plus a faint line. */
 .pr-marker { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; }
 .pr-marker[hidden] { display: none; }
