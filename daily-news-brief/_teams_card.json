@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Wednesday, December 9, 2026",
+            "text": "RTB · 2A DAILY INTEL · Thursday, December 10, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "The full Ninth Circuit upheld California’s open-carry limits 9–2, and Ohio’s carry-at-18 bill now has a firm Saturday deadline.",
+            "text": "Ohio’s carry-at-18 bill enters its last two days before the governor’s deadline, now under renewed veto calls after a Columbus school shooting.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "On Dec. 8 the en banc Ninth Circuit ruled 9–2 in Baird v. Bonta that California may bar open carry in counties of 200,000+ because it allows licensed concealed carry; the plaintiff plans a Supreme Court petition. Ohio SB 278 was sent to the governor Dec. 1; he must act by Saturday, Dec. 12.",
+            "text": "SB 278 was sent to the governor Dec. 1; he must act by Saturday, Dec. 12, or it becomes law without a signature. Two Columbus lawmakers urged a veto Wednesday after two girls were killed outside a school; the governor has not said when he will decide.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. Ninth Circuit en banc upholds California open-carry limits",
-                "value": "Heat 93 ▲"
+                "title": "1. Ninth Circuit upholds California open-carry limits 9–2",
+                "value": "Heat 91 ▼"
               },
               {
-                "title": "2. Virginia reciprocity: permits honored to 6/30/2027",
-                "value": "Heat 91 ▶"
-              },
-              {
-                "title": "3. AR-15 cases under submission; Davenport conference Fri",
+                "title": "2. Virginia reciprocity: all permits honored to 6/30/27",
                 "value": "Heat 89 ▼"
+              },
+              {
+                "title": "3. AR-15 cases under submission; Davenport at conf. 12/11",
+                "value": "Heat 88 ▼"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• 9th Cir. en banc upholds California open-carry limits 9–2; cert planned\n• Ohio SB 278 deadline Sat 12/12; override session 12/16\n• SCOTUS denies Daniel Defense appeal (12/7); ad suit continues\n• Senate stopgap test vote today; bill runs to 3/19/2027",
+            "text": "• Ohio SB 278: veto calls renewed; deadline Sat 12/12\n• House passes stopgap 344–74 to March 19; Senate package stalls\n• 9th Cir. open-carry ruling: CA AG praises it; dissent cites Bruen\n• SCOTUS conference Fri 12/11 includes New Jersey’s Davenport",
             "wrap": true
           }
         ],
