@@ -11,7 +11,24 @@
   contain: layout paint;
 }
 .pr-flip { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.pr-view { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; }
 .pr-scroll { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+
+/* Stop line: nothing is drawn below it, so a camera can sit in front of that part of the screen. */
+.pr-below, .pr-stop { display: none; position: absolute; left: 0; right: 0; pointer-events: none; }
+.pr-stop-on .pr-below { display: block; bottom: 0; background: var(--pr-bg, #000); }
+.pr-stop { height: 0; }
+.pr-stop-on.pr-preview .pr-stop, .pr-stop-on.pr-stop-show .pr-stop { display: block; border-top: 3px dashed rgba(127, 127, 127, 0.8); }
+.pr-stop span { display: none; }
+.pr-stop-on.pr-preview .pr-stop span {
+  display: block; position: absolute; right: 12px; top: 8px;
+  font: 600 28px/1 'Oswald', 'Arial Narrow', sans-serif; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #fff; background: rgba(0, 0, 0, 0.75); padding: 6px 12px;
+}
+/* In the operator preview, shade the covered area so it reads as "behind the camera". */
+.pr-stop-on.pr-preview .pr-below {
+  background: repeating-linear-gradient(135deg, rgba(127, 127, 127, 0.22) 0 14px, rgba(127, 127, 127, 0.08) 14px 28px), var(--pr-bg, #000);
+}
 .pr-text {
   position: relative;
   box-sizing: border-box;

@@ -18,6 +18,9 @@ export const DEFAULTS = {
   marginX: 10,           // % of width: gap between the text and the screen edge
   textPos: 'center',     // where the text column sits: left, center or right
   textWidth: 80,         // % of width the text column may use
+  stopOn: false,         // stop line: text ends here, as if it were the bottom of the screen
+  stopPos: 75,           // % from the top
+  stopShow: false,       // also draw the stop line on the display (always shown in the preview)
   markerOn: true,
   markerPos: 30,         // % from the top
   markerColor: '#da291c',
@@ -164,19 +167,25 @@ export function pxPerSec(speed, s) {
 }
 
 export class Stage {
-  constructor(root, { wrapWords = false } = {}) {
+  constructor(root, { wrapWords = false, preview = false } = {}) {
     this.root = root;
     this.wrapWords = wrapWords;
     root.classList.add('pr-stage');
+    root.classList.toggle('pr-preview', preview);
     root.innerHTML =
       '<div class="pr-flip">' +
-      '<div class="pr-scroll"><div class="pr-text"></div></div>' +
+      '<div class="pr-view"><div class="pr-scroll"><div class="pr-text"></div></div></div>' +
+      '<div class="pr-below" aria-hidden="true"></div>' +
+      '<div class="pr-stop" aria-hidden="true"><span>Stop line</span></div>' +
       '<div class="pr-marker" aria-hidden="true"><b></b><i class="l"></i><i class="r"></i></div>' +
       '<div class="pr-countdown" hidden><span></span></div>' +
       '<div class="pr-msg" hidden></div>' +
       '</div>';
     this.flip = root.querySelector('.pr-flip');
     this.scroll = root.querySelector('.pr-scroll');
+    this.view = root.querySelector('.pr-view');
+    this.below = root.querySelector('.pr-below');
+    this.stopEl = root.querySelector('.pr-stop');
     this.textEl = root.querySelector('.pr-text');
     this.marker = root.querySelector('.pr-marker');
     this.cdEl = root.querySelector('.pr-countdown');
@@ -238,6 +247,8 @@ export class Stage {
     this.applySpeakerColors();
     this.root.classList.toggle('pr-nospk', !s.speakerColors);
     this.marker.hidden = !s.markerOn;
+    this.root.classList.toggle('pr-stop-on', !!s.stopOn);
+    this.root.classList.toggle('pr-stop-show', !!s.stopShow);
     this.setMirror(this.mirrored);
   }
 
@@ -270,14 +281,24 @@ export class Stage {
   }
 
   get lineH() { return this.s.fontSize * this.s.lineHeight; }
-  get markerY() { return this.h * this.s.markerPos / 100; }
+  // Height of the readable area: the whole screen, or down to the stop line.
+  get viewH() { return this.s.stopOn ? Math.round(this.h * this.s.stopPos / 100) : this.h; }
+  // The reading line stays at least half a line above the stop line.
+  get markerY() {
+    const lh = this.lineH, vh = this.viewH;
+    return Math.max(Math.min(lh / 2, vh / 2), Math.min(this.h * this.s.markerPos / 100, vh - lh / 2));
+  }
 
   layout() {
-    const lh = this.lineH, my = this.markerY;
+    const lh = this.lineH, my = this.markerY, vh = this.viewH;
+    this.view.style.height = vh + 'px';
+    this.below.style.top = vh + 'px';
+    this.stopEl.style.top = vh + 'px';
+    this.cdEl.style.bottom = this.msgEl.style.bottom = (this.h - vh) + 'px';
     this.textEl.style.paddingTop = Math.max(0, my - lh / 2) + 'px';
-    this.textEl.style.paddingBottom = Math.max(0, this.h - my - lh / 2) + 'px';
+    this.textEl.style.paddingBottom = Math.max(0, vh - my - lh / 2) + 'px';
     this.marker.style.top = my + 'px';
-    this.max = Math.max(0, this.textEl.offsetHeight - this.h);
+    this.max = Math.max(0, this.textEl.offsetHeight - vh);
     const p = this.pos; this.pos = -1;
     if (p >= 0) this.render(p);
     return this.max;

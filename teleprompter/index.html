@@ -172,6 +172,17 @@
         <div class="field"><label class="field-l" for="s-markerPos">Position from top <output data-out="markerPos"></output></label>
           <input id="s-markerPos" type="range" min="10" max="70" step="1" data-set="markerPos" data-num></div>
 
+        <h2 class="pane-h">Stop line</h2>
+        <div class="grid2">
+          <div class="field"><span class="field-l">Use a stop line</span>
+            <label class="switch"><input type="checkbox" data-set="stopOn"><span></span></label></div>
+          <div class="field"><span class="field-l">Show it on the display</span>
+            <label class="switch"><input type="checkbox" data-set="stopShow"><span></span></label></div>
+        </div>
+        <div class="field"><label class="field-l" for="s-stopPos">Stop line from top <output data-out="stopPos"></output></label>
+          <input id="s-stopPos" type="range" min="30" max="100" step="1" data-set="stopPos" data-num></div>
+        <p class="hint">For a camera in front of the screen. Text stops at this line as if it were the bottom of the screen, and nothing shows below it. The preview shades the covered area. Turn on <b>Show it on the display</b> while you line it up with the camera, then turn it off. The reading line always stays above the stop line.</p>
+
         <h2 class="pane-h">Start and mirror</h2>
         <div class="field"><span class="field-l">Countdown before scrolling</span>
           <div class="seg" data-seg="countdown" data-num><button data-v="0">Off</button><button data-v="3">3 s</button><button data-v="5">5 s</button><button data-v="10">10 s</button></div></div>
