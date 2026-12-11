@@ -27,7 +27,7 @@ let voice = null, voiceOn = false;
 let words = [];                // normalized script words, for voice-follow
 
 const ch = 'BroadcastChannel' in window ? new BroadcastChannel(CHANNEL) : null;
-const stage = new Stage($('#stage'), { wrapWords: true });
+const stage = new Stage($('#stage'), { wrapWords: true, preview: true });
 
 // ---------- helpers ----------
 const now = () => Date.now();
@@ -110,7 +110,7 @@ function setSpeed(v) {
 }
 
 const nudge = (lines) => seek(curPos() + lines * stage.lineH);
-const page = (dir) => seek(curPos() + dir * stage.h * 0.75);
+const page = (dir) => seek(curPos() + dir * stage.viewH * 0.75);
 function toTop() { pause(); seek(0); }
 
 function cueJump(dir) {
@@ -214,6 +214,7 @@ new ResizeObserver(() => { if (clean && !display.connected) applyTarget(); else 
 function enterClean() {
   clean = true;
   document.body.classList.add('clean');
+  stage.root.classList.remove('pr-preview'); // clean mode is the real output: no shading
   stage.setMirror(true);
   const de = document.documentElement;
   const req = de.requestFullscreen || de.webkitRequestFullscreen;
@@ -229,6 +230,7 @@ function exitClean() {
   if (!clean) return;
   clean = false;
   document.body.classList.remove('clean');
+  stage.root.classList.add('pr-preview');
   stage.setMirror(false);
   const fe = document.fullscreenElement || document.webkitFullscreenElement;
   const exit = document.exitFullscreen || document.webkitExitFullscreen;
