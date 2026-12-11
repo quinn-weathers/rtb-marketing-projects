@@ -105,7 +105,11 @@ const PAREN_TIME_RE = new RegExp(`\\(\\s*${T}\\s*\\)`, 'g');
 const LEAD_RE = new RegExp(`^\\s*(?:(?:\\[[^\\[\\]\\n]{1,40}\\]|\\(?\\s*${T}\\s*\\)?)\\s*[-\u2013\u2014:]?\\s*)+`);
 const BREAK_WORDS = 'break|intermission|commercial|scene|segment|section|part|chapter|act|long[ -]?form|short|intro|outro|end|transition|time ?stamp';
 // A whole line like "BREAK", "Short 1", "SECTION 2: Why it matters", "---", or "(B-roll here)".
-const BREAK_LINE_RE = new RegExp(`^(?:${BREAK_WORDS})\\b\\s*(?:\\d+|[IVX]+)?\\s*(?:[:.\u2013\u2014-].*)?$`, 'i');
+// After the word and an optional number, any separator may follow: "BREAK 2 \u00b7 0:15 \u00b7 THANK YOU", "Short 1 | Intro", "Part 2 (0:45)".
+const BREAK_HEAD_RE = new RegExp(`^(?:${BREAK_WORDS})\\b`, 'i');
+const BREAK_SEP_RE = new RegExp(`^(?:${BREAK_WORDS})\\b\\s*(?:\\d+|[IVX]+)?\\s*(?:[^\\w\\s].*)?$`, 'i');
+// An all-caps line that starts with one of the words is a marker too: "BREAK TWO THANK YOU".
+const BREAK_LINE_RE = { test: (t) => BREAK_SEP_RE.test(t) || (BREAK_HEAD_RE.test(t) && !/[a-z]/.test(t)) };
 const DIVIDER_RE = /^[-\u2013\u2014=*_#~\u2022\u00b7 ]{3,}$/;
 export function isMarkerLine(line) {
   const t = line.trim();
