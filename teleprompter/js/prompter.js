@@ -8,6 +8,8 @@ export const DEFAULTS = {
   fontFamily: 'Roboto',
   fontSize: 72,          // px at the display's size
   lineHeight: 1.45,
+  paraSpace: 0.4,        // space between paragraphs, in lines of text
+  lineParas: false,      // treat every line break as a new paragraph
   fontWeight: 500,
   uppercase: false,
   align: 'left',
@@ -204,7 +206,7 @@ export function scriptToHtml(text, wrapWords, speakers = []) {
       const inner = withCues(line);
       return pre + label + (cur >= 0 && inner ? `<span class="sp" style="--sp:var(--s${cur})">${inner}</span>` : inner);
     });
-    return `<p>${lines.join('<br>')}</p>`;
+    return `<p>${lines.map((l) => `<span class="ln">${l}</span>`).join('<br>')}</p>`;
   }).join('');
 }
 
@@ -291,6 +293,8 @@ export class Stage {
     st.setProperty('--pr-font', FONTS[s.fontFamily] || FONTS.Roboto);
     st.setProperty('--pr-size', s.fontSize + 'px');
     st.setProperty('--pr-lh', String(s.lineHeight));
+    st.setProperty('--pr-para', String(s.paraSpace));
+    this.root.classList.toggle('pr-line-paras', !!s.lineParas);
     st.setProperty('--pr-weight', String(s.fontWeight));
     st.setProperty('--pr-ls', s.letterSpacing + 'em');
     st.setProperty('--pr-align', s.align);
