@@ -1,5 +1,5 @@
 // Display window: shows the prompt only. Follows the operator app over a BroadcastChannel.
-import { Stage, CHANNEL, posAt, keepAwake } from './prompter.js';
+import { Stage, VERSION, CHANNEL, posAt, keepAwake } from './prompter.js';
 import { isUnlocked } from './lock.js';
 
 const wait = document.getElementById('wait');
@@ -30,6 +30,12 @@ function start() {
     const m = e.data || {};
     lastOp = Date.now();
     if (m.type === 'full') {
+      // The operator app was updated but this window still runs the old code: reload once to catch up.
+      if (m.version && m.version !== VERSION && sessionStorage.getItem('rtb-reloaded-for') !== m.version) {
+        sessionStorage.setItem('rtb-reloaded-for', m.version);
+        location.reload();
+        return;
+      }
       stage.setSettings(m.settings); stage.setMirror(true);
       stage.setText(m.text);
       tr = m.tr; haveState = true;

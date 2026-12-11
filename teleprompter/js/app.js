@@ -1,5 +1,5 @@
 // Operator app: library, editor, style, transport. Owns the scroll state and sends it to the display window.
-import { Stage, DEFAULTS, FONTS, CHANNEL, posAt, pxPerSec, countWords, readMinutes, fmtTime, keepAwake, contrast, paletteMode } from './prompter.js';
+import { Stage, VERSION, DEFAULTS, FONTS, CHANNEL, posAt, pxPerSec, countWords, readMinutes, fmtTime, keepAwake, contrast, paletteMode } from './prompter.js';
 import * as store from './store.js';
 import { importFiles, ACCEPT } from './import.js';
 import { ensureUnlocked, lock } from './lock.js';
@@ -45,7 +45,7 @@ function send(msg) { if (ch) ch.postMessage(msg); }
 const sendTransport = () => send({ type: 'tr', tr });
 const sendSettings = () => send({ type: 'settings', settings });
 const sendText = () => send({ type: 'text', text: script ? script.body : '' });
-const sendFull = () => send({ type: 'full', settings, text: script ? script.body : '', tr });
+const sendFull = () => send({ type: 'full', version: VERSION, settings, text: script ? script.body : '', tr });
 
 let saveSettingsT;
 function saveSettings() {

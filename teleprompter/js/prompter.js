@@ -3,6 +3,8 @@
 // the same line in both. Timing uses Date.now(), which both windows on one device share.
 
 export const CHANNEL = 'rtb-teleprompter';
+// Bump with each release (with the cache name in sw.js). An open display window on an older version reloads itself.
+export const VERSION = '10';
 
 export const DEFAULTS = {
   fontFamily: 'Roboto',
