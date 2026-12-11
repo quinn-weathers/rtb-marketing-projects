@@ -19,7 +19,9 @@ export const DEFAULTS = {
   textPos: 'center',     // where the text column sits: left, center or right
   textWidth: 80,         // % of width the text column may use
   stopOn: false,         // stop line: text ends here, as if it were the bottom of the screen
-  stopPos: 75,           // % from the top
+  stopPos: 75,           // % from the top (always stored this way)
+  stopFrom: 'bottom',    // which edge the slider measures from: 'bottom' or 'top'
+
   stopShow: false,       // also draw the stop line on the display (always shown in the preview)
   markerOn: true,
   markerPos: 30,         // % from the top

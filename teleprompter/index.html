@@ -179,9 +179,11 @@
           <div class="field"><span class="field-l">Show it on the display</span>
             <label class="switch"><input type="checkbox" data-set="stopShow"><span></span></label></div>
         </div>
-        <div class="field"><label class="field-l" for="s-stopPos">Stop line from top <output data-out="stopPos"></output></label>
-          <input id="s-stopPos" type="range" min="30" max="100" step="1" data-set="stopPos" data-num></div>
-        <p class="hint">For a camera in front of the screen. Text stops at this line as if it were the bottom of the screen, and nothing shows below it. The preview shades the covered area. Turn on <b>Show it on the display</b> while you line it up with the camera, then turn it off. The reading line always stays above the stop line.</p>
+        <div class="field"><span class="field-l">Measure from</span>
+          <div class="seg" data-seg="stopFrom"><button data-v="bottom">Bottom</button><button data-v="top">Top</button></div></div>
+        <div class="field"><label class="field-l" for="s-stopPos"><span id="stopPosLabel">Stop line from bottom</span> <output id="stopPosOut"></output></label>
+          <input id="s-stopPos" type="range" min="0" max="70" step="1"></div>
+        <p class="hint">For a camera in front of the screen. Measure from the bottom to set how much the camera covers, or from the top to set how much screen stays readable. Text stops at this line as if it were the bottom of the screen, and nothing shows below it. The preview shades the covered area. Turn on <b>Show it on the display</b> while you line it up with the camera, then turn it off. The reading line always stays above the stop line.</p>
 
         <h2 class="pane-h">Start and mirror</h2>
         <div class="field"><span class="field-l">Countdown before scrolling</span>
