@@ -1,5 +1,5 @@
 // Offline support: network first (so updates arrive right away), cached copy when offline.
-const CACHE = 'rtb-teleprompter-v9';
+const CACHE = 'rtb-teleprompter-v10';
 const SHELL = [
   './', 'index.html', 'display.html', 'manifest.webmanifest',
   'css/fonts.css', 'css/prompter.css', 'css/app.css',
@@ -25,7 +25,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req).then((res) => {
+    fetch(req, { cache: 'no-cache' }).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }))
