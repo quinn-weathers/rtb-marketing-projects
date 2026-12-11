@@ -45,7 +45,11 @@
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-.pr-text p { margin: 0 0 0.6em; }
+/* Space between paragraphs, in lines of text. With "every line is a paragraph" each line gets it too. */
+.pr-text p { margin: 0 0 calc(var(--pr-para, 0.4) * var(--pr-lh, 1.45) * 1em); }
+.pr-line-paras .pr-text br { display: none; }
+.pr-line-paras .pr-text .ln { display: block; margin-bottom: calc(var(--pr-para, 0.4) * var(--pr-lh, 1.45) * 1em); }
+.pr-line-paras .pr-text .ln:last-child { margin-bottom: 0; }
 .pr-text p:last-child { margin-bottom: 0; }
 .pr-cue {
   display: inline-block;

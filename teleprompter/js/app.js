@@ -533,7 +533,7 @@ function fillStyle() {
   $('#stopPosOut').textContent = `${sp.value}%`;
   for (const o of $$('[data-out]')) {
     const k = o.dataset.out, v = settings[k];
-    o.textContent = k === 'fontSize' ? `${v}px` : k === 'lineHeight' ? Number(v).toFixed(2) : k === 'letterSpacing' ? `${Number(v).toFixed(2)}em` : `${v}%`;
+    o.textContent = k === 'fontSize' ? `${v}px` : k === 'lineHeight' ? Number(v).toFixed(2) : k === 'paraSpace' ? `${Number(v).toFixed(1)} lines` : k === 'letterSpacing' ? `${Number(v).toFixed(2)}em` : `${v}%`;
   }
 }
 
