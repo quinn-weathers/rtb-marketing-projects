@@ -15,7 +15,9 @@ export const DEFAULTS = {
   textColor: '#ffffff',
   bgColor: '#000000',
   cueColor: '#e37d3d',
-  marginX: 10,           // % of width, each side
+  marginX: 10,           // % of width: gap between the text and the screen edge
+  textPos: 'center',     // where the text column sits: left, center or right
+  textWidth: 80,         // % of width the text column may use
   markerOn: true,
   markerPos: 30,         // % from the top
   markerColor: '#da291c',
@@ -224,7 +226,15 @@ export class Stage {
     st.setProperty('--pr-ls', s.letterSpacing + 'em');
     st.setProperty('--pr-align', s.align);
     st.setProperty('--pr-case', s.uppercase ? 'uppercase' : 'none');
-    st.setProperty('--pr-mx', s.marginX + '%');
+    // Column placement. Center keeps equal side gaps; left or right hugs that edge
+    // (with the edge margin as the gap) and leaves the rest of the screen empty.
+    const free = Math.max(0, 100 - s.textWidth);
+    let pl, pr;
+    if (s.textPos === 'left') { pl = s.marginX; pr = Math.max(s.marginX, free - s.marginX); }
+    else if (s.textPos === 'right') { pr = s.marginX; pl = Math.max(s.marginX, free - s.marginX); }
+    else { pl = pr = Math.max(s.marginX, free / 2); }
+    st.setProperty('--pr-pl', pl + '%');
+    st.setProperty('--pr-pr', pr + '%');
     this.applySpeakerColors();
     this.root.classList.toggle('pr-nospk', !s.speakerColors);
     this.marker.hidden = !s.markerOn;

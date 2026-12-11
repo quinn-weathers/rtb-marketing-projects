@@ -15,8 +15,8 @@
 .pr-text {
   position: relative;
   box-sizing: border-box;
-  padding-left: var(--pr-mx, 10%);
-  padding-right: var(--pr-mx, 10%);
+  padding-left: var(--pr-pl, 10%);
+  padding-right: var(--pr-pr, 10%);
   font-family: var(--pr-font, 'Roboto', Arial, sans-serif);
   font-size: var(--pr-size, 72px);
   line-height: var(--pr-lh, 1.45);
