@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Thursday, December 10, 2026",
+            "text": "RTB · 2A DAILY INTEL · Friday, December 11, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "Ohio’s carry-at-18 bill enters its last two days before the governor’s deadline, now under renewed veto calls after a Columbus school shooting.",
+            "text": "Ohio’s governor has until Saturday to act on the carry-at-18 bill, and Congress has until midnight to fund the government.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "SB 278 was sent to the governor Dec. 1; he must act by Saturday, Dec. 12, or it becomes law without a signature. Two Columbus lawmakers urged a veto Wednesday after two girls were killed outside a school; the governor has not said when he will decide.",
+            "text": "SB 278 is on day 9 of the governor’s 10-day window; he must sign or veto by Saturday, Dec. 12, or it becomes law without his signature. No decision had been reported Friday morning.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. Ninth Circuit upholds California open-carry limits 9–2",
-                "value": "Heat 91 ▼"
+                "title": "1. Ohio SB 278 (carry at 18): governor must act by Saturday 12/",
+                "value": "Heat 90 ▲"
               },
               {
-                "title": "2. Virginia reciprocity: all permits honored to 6/30/27",
+                "title": "2. Ninth Circuit en banc upholds California’s open-carry limits",
                 "value": "Heat 89 ▼"
               },
               {
-                "title": "3. AR-15 cases under submission; Davenport at conf. 12/11",
-                "value": "Heat 88 ▼"
+                "title": "3. AR-15 cases under submission; Davenport at conference today;",
+                "value": "Heat 88 ►"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• Ohio SB 278: veto calls renewed; deadline Sat 12/12\n• House passes stopgap 344–74 to March 19; Senate package stalls\n• 9th Cir. open-carry ruling: CA AG praises it; dissent cites Bruen\n• SCOTUS conference Fri 12/11 includes New Jersey’s Davenport",
+            "text": "• Ohio SB 278: no decision yet; governor's deadline Saturday 12/12\n• Senate votes Friday on House stopgap to March 19; funding lapses at midnight\n• USCCA adds up to 10 free post-incident counseling sessions to all memberships\n• Buffalo & Rochester suits vs. four gunmakers survive dismissal; discovery next",
             "wrap": true
           }
         ],
