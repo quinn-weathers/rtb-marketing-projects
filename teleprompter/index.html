@@ -128,7 +128,7 @@
           <input id="s-letterSpacing" type="range" min="-0.02" max="0.15" step="0.01" data-set="letterSpacing" data-num></div>
         <div class="grid2">
           <div class="field"><span class="field-l">Alignment</span>
-            <div class="seg" data-seg="align"><button data-v="left">Left</button><button data-v="center">Center</button></div></div>
+            <div class="seg" data-seg="align"><button data-v="left">Left</button><button data-v="center">Center</button><button data-v="right">Right</button></div></div>
           <div class="field"><span class="field-l">All caps</span>
             <label class="switch"><input type="checkbox" data-set="uppercase"><span></span></label></div>
         </div>
@@ -154,9 +154,14 @@
         <p class="hint">A line that starts with a name and a colon, like <b>Frank:</b> or <b>SARAH:</b>, starts a new speaker. Their lines keep that color until the next name.</p>
         <p class="hint">Tap a swatch to pick a speaker's color. A color you pick is saved by name and applies to every script, for <span id="speakerMode">dark backgrounds</span> only. The ratio shows contrast against the background: aim for <b>AAA</b> (7:1). The default colors all meet AAA and use colorblind-safe hues.</p>
 
-        <h2 class="pane-h">Margins</h2>
-        <div class="field"><label class="field-l" for="s-marginX">Side margins <output data-out="marginX"></output></label>
+        <h2 class="pane-h">Position and margins</h2>
+        <div class="field"><span class="field-l">Text position on screen</span>
+          <div class="seg" data-seg="textPos"><button data-v="left">Hug left</button><button data-v="center">Center</button><button data-v="right">Hug right</button></div></div>
+        <div class="field"><label class="field-l" for="s-textWidth">Text width <output data-out="textWidth"></output></label>
+          <input id="s-textWidth" type="range" min="30" max="100" step="1" data-set="textWidth" data-num></div>
+        <div class="field"><label class="field-l" for="s-marginX">Edge margin <output data-out="marginX"></output></label>
           <input id="s-marginX" type="range" min="0" max="35" step="1" data-set="marginX" data-num></div>
+        <p class="hint">Hug left or right keeps the text in a narrower column against that side of the screen, for example to keep it near the camera lens. Make the column narrower with <b>Text width</b>. With mirroring on, the sides swap on the glass.</p>
 
         <h2 class="pane-h">Reading line</h2>
         <div class="grid2">

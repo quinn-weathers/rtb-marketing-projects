@@ -544,6 +544,7 @@ function bindStyle() {
     const k = el.dataset.set;
     el.addEventListener('input', () => {
       settings[k] = el.type === 'checkbox' ? el.checked : el.hasAttribute('data-num') ? Number(el.value) : el.value;
+      if (k === 'textWidth') delete settings.widthBeforeHug; // a width chosen by hand stays
       applySettings();
     });
   }
@@ -551,6 +552,17 @@ function bindStyle() {
     seg.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
       settings[seg.dataset.seg] = seg.hasAttribute('data-num') ? Number(b.dataset.v) : b.dataset.v;
+      // A full-width column can't move to one side, so narrow it the first time.
+      if (seg.dataset.seg === 'textPos' && b.dataset.v !== 'center' && settings.textWidth > 70) {
+        settings.widthBeforeHug = settings.textWidth;
+        settings.textWidth = 60;
+        toast('Text width set to 60% so the text can sit to one side. Adjust it under Text width.', 4500);
+      }
+      // Going back to center undoes that automatic narrowing.
+      if (seg.dataset.seg === 'textPos' && b.dataset.v === 'center' && settings.widthBeforeHug) {
+        settings.textWidth = settings.widthBeforeHug;
+      }
+      if (seg.dataset.seg === 'textPos' && b.dataset.v === 'center') delete settings.widthBeforeHug;
       applySettings();
     });
   }
