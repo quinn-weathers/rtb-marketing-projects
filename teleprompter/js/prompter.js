@@ -96,8 +96,29 @@ export function normalizeText(t) {
     .trim();
 }
 
+// Break points and time markers are not spoken and never take a speaker's color.
+// Time: 0:30, 01:15, 1:02:03, ranges like 0:30-1:00.
+const T = String.raw`\d{1,2}:\d{2}(?::\d{2})?(?:\s*[-\u2013\u2014]\s*\d{1,2}:\d{2}(?::\d{2})?)?`;
+const TIME_ONLY_RE = new RegExp(`^\\(?\\s*${T}\\s*\\)?$`);
+const PAREN_TIME_RE = new RegExp(`\\(\\s*${T}\\s*\\)`, 'g');
+// A time or [cue] at the very start of a line, before any speaker name: "[0:30] Frank: ..." or "0:30 - Frank: ...".
+const LEAD_RE = new RegExp(`^\\s*(?:(?:\\[[^\\[\\]\\n]{1,40}\\]|\\(?\\s*${T}\\s*\\)?)\\s*[-\u2013\u2014:]?\\s*)+`);
+const BREAK_WORDS = 'break|intermission|commercial|scene|segment|section|part|chapter|act|long[ -]?form|short|intro|outro|end|transition|time ?stamp';
+// A whole line like "BREAK", "Short 1", "SECTION 2: Why it matters", "---", or "(B-roll here)".
+const BREAK_LINE_RE = new RegExp(`^(?:${BREAK_WORDS})\\b\\s*(?:\\d+|[IVX]+)?\\s*(?:[:.\u2013\u2014-].*)?$`, 'i');
+const DIVIDER_RE = /^[-\u2013\u2014=*_#~\u2022\u00b7 ]{3,}$/;
+export function isMarkerLine(line) {
+  const t = line.trim();
+  if (!t || t.length > 60) return false;
+  return DIVIDER_RE.test(t) || TIME_ONLY_RE.test(t) || BREAK_LINE_RE.test(t) || /^\([^()]*\)$/.test(t)
+    || /^\[[^\[\]]{1,40}\]$/.test(t) && isMarkerCue(t.slice(1, -1));
+}
+// A [cue] that is a time or break point is drawn in the text color rather than the cue color.
+function isMarkerCue(cue) { return TIME_ONLY_RE.test(cue.trim()) || BREAK_LINE_RE.test(cue.trim()); }
+
 export function countWords(text) {
-  const t = normalizeText(text).replace(CUE_RE, ' ').trim();
+  const t = normalizeText(text).split('\n').filter((l) => !isMarkerLine(l)).join('\n')
+    .replace(CUE_RE, ' ').replace(PAREN_TIME_RE, ' ').trim();
   return t ? t.split(/\s+/).length : 0;
 }
 
@@ -118,21 +139,54 @@ export function scriptToHtml(text, wrapWords, speakers = []) {
     if (!wrapWords) return esc(str);
     return str.split(/(\s+)/).map((tok) => (tok.trim() ? `<span class="w" data-w="${wi++}">${esc(tok)}</span>` : esc(tok))).join('');
   };
-  const withCues = (line) => {
+  // Plain text with any "(0:30)" time markers kept out of the speaker color.
+  const withTimes = (str) => {
     let out = '', last = 0;
-    line.replace(CUE_RE, (m, cue, idx) => {
-      out += words(line.slice(last, idx));
-      out += `<span class="pr-cue">${esc(cue.trim())}</span>`;
+    str.replace(PAREN_TIME_RE, (m, idx) => {
+      out += words(str.slice(last, idx)) + `<span class="pr-mark">${esc(m)}</span>`;
       last = idx + m.length;
       return m;
     });
-    return out + words(line.slice(last));
+    return out + words(str.slice(last));
+  };
+  const cueSpan = (cue) => `<span class="pr-cue${isMarkerCue(cue) ? ' pr-mark' : ''}">${esc(cue.trim())}</span>`;
+  const withCues = (line) => {
+    let out = '', last = 0;
+    line.replace(CUE_RE, (m, cue, idx) => {
+      out += withTimes(line.slice(last, idx)) + cueSpan(cue);
+      last = idx + m.length;
+      return m;
+    });
+    return out + withTimes(line.slice(last));
+  };
+  // A leading time or cue, drawn as its own marks, never in a speaker's color.
+  const mark = (s) => (s.trim() ? `<span class="pr-mark">${esc(s)}</span>` : esc(s));
+  const lead = (str) => {
+    let out = '', last = 0;
+    str.replace(CUE_RE, (m, cue, idx) => {
+      out += mark(str.slice(last, idx)) + cueSpan(cue);
+      last = idx + m.length;
+      return m;
+    });
+    return out + mark(str.slice(last));
   };
   const body = normalizeText(text);
   if (!body) return '';
   let cur = -1; // current speaker index, carried across paragraphs until the next name
   return body.split(/\n{2,}/).map((p) => {
     const lines = p.split('\n').map((line) => {
+      // A whole break or time line: text color, and the current speaker carries on after it.
+      if (isMarkerLine(line)) {
+        const t = line.trim();
+        return t.search(CUE_RE) >= 0 ? withCues(t) : `<span class="pr-mark pr-brk">${esc(t)}</span>`;
+      }
+      // "[0:30] Frank: ..." or "0:30 Welcome back": the time stays out of the speaker color.
+      let pre = '';
+      const lm = LEAD_RE.exec(line);
+      if (lm && (parseSpeaker(line.slice(lm[0].length)) || !/^\s*\[/.test(lm[0]))) {
+        pre = lead(lm[0]);
+        line = line.slice(lm[0].length);
+      }
       const sp = parseSpeaker(line);
       let label = '';
       if (sp) {
@@ -144,7 +198,7 @@ export function scriptToHtml(text, wrapWords, speakers = []) {
         line = sp.rest;
       }
       const inner = withCues(line);
-      return label + (cur >= 0 && inner ? `<span class="sp" style="--sp:var(--s${cur})">${inner}</span>` : inner);
+      return pre + label + (cur >= 0 && inner ? `<span class="sp" style="--sp:var(--s${cur})">${inner}</span>` : inner);
     });
     return `<p>${lines.join('<br>')}</p>`;
   }).join('');

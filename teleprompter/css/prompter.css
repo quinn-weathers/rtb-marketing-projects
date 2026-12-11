@@ -82,6 +82,9 @@
   margin: 0 0.35em 0 0;
 }
 .pr-nospk .pr-text .sp { color: inherit; }
+/* Break points and time markers always use the main text color, even inside a speaker's lines. */
+.pr-text .pr-mark { color: var(--pr-fg, #fff); }
+.pr-text .pr-cue.pr-mark { border-color: var(--pr-fg, #fff); }
 .pr-nospk .pr-name { color: var(--pr-fg, #fff); background: transparent; border-color: currentColor; }
 
 /* Reading line: arrows in both side margins plus a faint line. */

@@ -1,5 +1,5 @@
 // Offline support: network first (so updates arrive right away), cached copy when offline.
-const CACHE = 'rtb-teleprompter-v6';
+const CACHE = 'rtb-teleprompter-v7';
 const SHELL = [
   './', 'index.html', 'display.html', 'manifest.webmanifest',
   'css/fonts.css', 'css/prompter.css', 'css/app.css',

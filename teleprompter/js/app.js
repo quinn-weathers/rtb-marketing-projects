@@ -114,7 +114,7 @@ const page = (dir) => seek(curPos() + dir * stage.viewH * 0.75);
 function toTop() { pause(); seek(0); }
 
 function cueJump(dir) {
-  const cues = $$('.pr-cue', stage.textEl).map((el) => stage.posFor(el));
+  const cues = $$('.pr-cue, .pr-brk', stage.textEl).map((el) => stage.posFor(el));
   const p = curPos();
   const target = dir > 0 ? cues.find((c) => c > p + 4) : cues.reverse().find((c) => c < p - 4);
   if (target == null) { toast(dir > 0 ? 'No more cues below.' : 'No cues above.'); return; }
