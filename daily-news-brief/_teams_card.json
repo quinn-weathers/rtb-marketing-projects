@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Monday, December 14, 2026",
+            "text": "RTB · 2A DAILY INTEL · Tuesday, December 15, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "Ohio’s governor vetoed the carry-at-18 bill on Friday; lawmakers may try an override before the session ends, likely Wednesday.",
+            "text": "Ohio’s override window closes Wednesday; the Supreme Court took no action on New Jersey’s AR-15 petition.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "The governor vetoed SB 278 on Friday, citing concealed carry at 18 without training. An override needs three-fifths of each chamber; a vote could come Wednesday. Carry at 18 is not legal in Ohio today.",
+            "text": "Wednesday 16 December is the last day the Ohio legislature is scheduled to sit this year, and no override vote on the vetoed SB 278 has been announced. Monday’s Supreme Court order list included no action on Davenport, New Jersey’s AR-15 and magazine petition.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. Ohio SB 278 vetoed; override possible Wednesday",
-                "value": "Heat 95 ▲"
+                "title": "1. Ohio SB 278: override window closes Wednesday",
+                "value": "Heat 96 ▲"
               },
               {
-                "title": "2. Milwaukee: armed bystander stops mosque gunman",
-                "value": "Heat 92 ▲"
+                "title": "2. Milwaukee armed bystander; volunteer guard killed",
+                "value": "Heat 90 ▼"
               },
               {
-                "title": "3. AR-15 cases; Davenport order list due today",
-                "value": "Heat 87 ▶"
+                "title": "3. AR-15 cases pending; no action on Davenport",
+                "value": "Heat 86 ▶"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• Ohio SB 278 vetoed Friday; override vote possible Wed 12/16\n• Milwaukee: armed bystander stops gunman at Islamic center; 1 killed\n• 9th Cir. upholds California suppressor ban (Sanchez v. Bonta)\n• Stopgap signed Saturday; government funded to 19 March",
+            "text": "• Ohio: SB 278 override window closes Wed 12/16; no vote announced\n• SCOTUS: no action on Davenport; 15 gun petitions denied\n• Parma, OH: no charges in baby-shower shooting; self-defense burden\n• Milwaukee: person killed was a volunteer security guard",
             "wrap": true
           }
         ],
