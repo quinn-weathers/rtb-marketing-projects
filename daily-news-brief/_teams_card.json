@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Tuesday, December 15, 2026",
+            "text": "RTB · 2A DAILY INTEL · Wednesday, December 16, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "Ohio’s override window closes Wednesday; the Supreme Court took no action on New Jersey’s AR-15 petition.",
+            "text": "North Carolina’s permitless-carry override failed in the House; Ohio’s last scheduled session day is today, with no override vote announced.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "Wednesday 16 December is the last day the Ohio legislature is scheduled to sit this year, and no override vote on the vetoed SB 278 has been announced. Monday’s Supreme Court order list included no action on Davenport, New Jersey’s AR-15 and magazine petition.",
+            "text": "North Carolina’s House voted 64–53 Tuesday to override the SB 50 veto, short of the 70 needed; a permit is still required to carry concealed there. Ohio leaders have not said whether they will try to override the SB 278 veto on the final scheduled day.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. Ohio SB 278: override window closes Wednesday",
-                "value": "Heat 96 ▲"
+                "title": "1. Ohio SB 278: last scheduled session day today",
+                "value": "Heat 96 ▶"
               },
               {
-                "title": "2. Milwaukee armed bystander; volunteer guard killed",
-                "value": "Heat 90 ▼"
+                "title": "2. North Carolina SB 50 override fails, 64–53",
+                "value": "Heat 88 ▲▲"
               },
               {
-                "title": "3. AR-15 cases pending; no action on Davenport",
-                "value": "Heat 86 ▶"
+                "title": "3. Milwaukee armed bystander; volunteer guard killed",
+                "value": "Heat 86 ▼▼"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• Ohio: SB 278 override window closes Wed 12/16; no vote announced\n• SCOTUS: no action on Davenport; 15 gun petitions denied\n• Parma, OH: no charges in baby-shower shooting; self-defense burden\n• Milwaukee: person killed was a volunteer security guard",
+            "text": "• N. Carolina: SB 50 override fails 64–53 (70 needed); permits still required\n• Ohio: last scheduled session day today; leaders silent on SB 278 override\n• Tennessee: “going armed” law struck for plaintiffs only; parks ban upheld\n• Congress: H.R. 11066 mass-shooter study bill draws coverage; no action",
             "wrap": true
           }
         ],
