@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Thursday, December 10, 2026",
+            "text": "RTB · 2A DAILY INTEL · Wednesday, December 16, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "Ohio’s carry-at-18 bill enters its last two days before the governor’s deadline, now under renewed veto calls after a Columbus school shooting.",
+            "text": "North Carolina’s permitless-carry override failed in the House; Ohio’s last scheduled session day is today, with no override vote announced.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "SB 278 was sent to the governor Dec. 1; he must act by Saturday, Dec. 12, or it becomes law without a signature. Two Columbus lawmakers urged a veto Wednesday after two girls were killed outside a school; the governor has not said when he will decide.",
+            "text": "North Carolina’s House voted 64–53 Tuesday to override the SB 50 veto, short of the 70 needed; a permit is still required to carry concealed there. Ohio leaders have not said whether they will try to override the SB 278 veto on the final scheduled day.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. Ninth Circuit upholds California open-carry limits 9–2",
-                "value": "Heat 91 ▼"
+                "title": "1. Ohio SB 278: last scheduled session day today",
+                "value": "Heat 96 ▶"
               },
               {
-                "title": "2. Virginia reciprocity: all permits honored to 6/30/27",
-                "value": "Heat 89 ▼"
+                "title": "2. North Carolina SB 50 override fails, 64–53",
+                "value": "Heat 88 ▲▲"
               },
               {
-                "title": "3. AR-15 cases under submission; Davenport at conf. 12/11",
-                "value": "Heat 88 ▼"
+                "title": "3. Milwaukee armed bystander; volunteer guard killed",
+                "value": "Heat 86 ▼▼"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• Ohio SB 278: veto calls renewed; deadline Sat 12/12\n• House passes stopgap 344–74 to March 19; Senate package stalls\n• 9th Cir. open-carry ruling: CA AG praises it; dissent cites Bruen\n• SCOTUS conference Fri 12/11 includes New Jersey’s Davenport",
+            "text": "• N. Carolina: SB 50 override fails 64–53 (70 needed); permits still required\n• Ohio: last scheduled session day today; leaders silent on SB 278 override\n• Tennessee: “going armed” law struck for plaintiffs only; parks ban upheld\n• Congress: H.R. 11066 mass-shooter study bill draws coverage; no action",
             "wrap": true
           }
         ],
