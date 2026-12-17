@@ -4,7 +4,7 @@
 
 export const CHANNEL = 'rtb-teleprompter';
 // Bump with each release (with the cache name in sw.js). An open display window on an older version reloads itself.
-export const VERSION = '10';
+export const VERSION = '12';
 
 export const DEFAULTS = {
   fontFamily: 'Roboto',
@@ -24,7 +24,12 @@ export const DEFAULTS = {
   textWidth: 80,         // % of width the text column may use
   stopOn: false,         // stop line: text ends here, as if it were the bottom of the screen
   stopPos: 75,           // % from the top (always stored this way)
-  stopFrom: 'bottom',    // which edge the slider measures from: 'bottom' or 'top'
+  topOn: false,          // top stop line: nothing is drawn above it
+  topPos: 20,            // % of the screen covered at the top
+  leftOn: false,         // side stop lines: nothing is drawn beyond them
+  leftPos: 20,           // % of the screen width covered at the left
+  rightOn: false,
+  rightPos: 20,          // % of the screen width covered at the right
 
   stopShow: false,       // also draw the stop line on the display (always shown in the preview)
   markerOn: true,
@@ -240,7 +245,11 @@ export class Stage {
       '<div class="pr-flip">' +
       '<div class="pr-view"><div class="pr-scroll"><div class="pr-text"></div></div></div>' +
       '<div class="pr-below" aria-hidden="true"></div>' +
+      '<div class="pr-above" aria-hidden="true"></div>' +
       '<div class="pr-stop" aria-hidden="true"><span>Stop line</span></div>' +
+      '<div class="pr-stop pr-stop-top" aria-hidden="true"><span>Top stop line</span></div>' +
+      '<div class="pr-side pr-side-l" aria-hidden="true"><span>Left</span></div>' +
+      '<div class="pr-side pr-side-r" aria-hidden="true"><span>Right</span></div>' +
       '<div class="pr-marker" aria-hidden="true"><b></b><i class="l"></i><i class="r"></i></div>' +
       '<div class="pr-countdown" hidden><span></span></div>' +
       '<div class="pr-msg" hidden></div>' +
@@ -250,6 +259,10 @@ export class Stage {
     this.view = root.querySelector('.pr-view');
     this.below = root.querySelector('.pr-below');
     this.stopEl = root.querySelector('.pr-stop');
+    this.above = root.querySelector('.pr-above');
+    this.topEl = root.querySelector('.pr-stop-top');
+    this.sideL = root.querySelector('.pr-side-l');
+    this.sideR = root.querySelector('.pr-side-r');
     this.textEl = root.querySelector('.pr-text');
     this.marker = root.querySelector('.pr-marker');
     this.cdEl = root.querySelector('.pr-countdown');
@@ -314,6 +327,9 @@ export class Stage {
     this.root.classList.toggle('pr-nospk', !s.speakerColors);
     this.marker.hidden = !s.markerOn;
     this.root.classList.toggle('pr-stop-on', !!s.stopOn);
+    this.root.classList.toggle('pr-top-on', !!s.topOn);
+    this.root.classList.toggle('pr-left-on', !!s.leftOn);
+    this.root.classList.toggle('pr-right-on', !!s.rightOn);
     this.root.classList.toggle('pr-stop-show', !!s.stopShow);
     this.setMirror(this.mirrored);
   }
@@ -348,22 +364,48 @@ export class Stage {
 
   get lineH() { return this.s.fontSize * this.s.lineHeight; }
   // Height of the readable area: the whole screen, or down to the stop line.
-  get viewH() { return this.s.stopOn ? Math.round(this.h * this.s.stopPos / 100) : this.h; }
-  // The reading line stays at least half a line above the stop line.
+  // The readable band runs from the top stop line (or the top of the screen)
+  // down to the bottom stop line (or the bottom of the screen).
+  get viewBot() { return this.s.stopOn ? Math.round(this.h * this.s.stopPos / 100) : this.h; }
+  get viewTop() {
+    if (!this.s.topOn) return 0;
+    const min = Math.round(Math.max(this.lineH * 1.5, this.h * 0.15)); // always leave room to read
+    return Math.max(0, Math.min(Math.round(this.h * this.s.topPos / 100), this.viewBot - min));
+  }
+  get viewH() { return this.viewBot - this.viewTop; }
+  // Left and right stop lines (px from each side). At least 30% of the width always stays readable.
+  get viewSides() {
+    let l = this.s.leftOn ? this.w * this.s.leftPos / 100 : 0;
+    let r = this.s.rightOn ? this.w * this.s.rightPos / 100 : 0;
+    const maxSum = this.w * 0.7;
+    if (l + r > maxSum) { const k = maxSum / (l + r); l *= k; r *= k; }
+    return { l: Math.round(l), r: Math.round(r) };
+  }
+  // The reading line (screen y) stays inside the band, half a line from either edge.
   get markerY() {
-    const lh = this.lineH, vh = this.viewH;
-    return Math.max(Math.min(lh / 2, vh / 2), Math.min(this.h * this.s.markerPos / 100, vh - lh / 2));
+    const lh = this.lineH, top = this.viewTop, bot = this.viewBot;
+    return Math.max(top + Math.min(lh / 2, (bot - top) / 2), Math.min(this.h * this.s.markerPos / 100, bot - lh / 2));
   }
 
   layout() {
-    const lh = this.lineH, my = this.markerY, vh = this.viewH;
+    const lh = this.lineH, top = this.viewTop, bot = this.viewBot, vh = bot - top;
+    const my = this.markerY - top; // reading line inside the band
+    const { l, r } = this.viewSides;
+    this.view.style.top = top + 'px';
     this.view.style.height = vh + 'px';
-    this.below.style.top = vh + 'px';
-    this.stopEl.style.top = vh + 'px';
-    this.cdEl.style.bottom = this.msgEl.style.bottom = (this.h - vh) + 'px';
+    this.view.style.left = this.marker.style.left = this.cdEl.style.left = this.msgEl.style.left = l + 'px';
+    this.view.style.right = this.marker.style.right = this.cdEl.style.right = this.msgEl.style.right = r + 'px';
+    this.sideL.style.width = l + 'px';
+    this.sideR.style.width = r + 'px';
+    this.below.style.top = bot + 'px';
+    this.stopEl.style.top = bot + 'px';
+    this.above.style.height = top + 'px';
+    this.topEl.style.top = top + 'px';
+    this.cdEl.style.top = this.msgEl.style.top = top + 'px';
+    this.cdEl.style.bottom = this.msgEl.style.bottom = (this.h - bot) + 'px';
     this.textEl.style.paddingTop = Math.max(0, my - lh / 2) + 'px';
     this.textEl.style.paddingBottom = Math.max(0, vh - my - lh / 2) + 'px';
-    this.marker.style.top = my + 'px';
+    this.marker.style.top = this.markerY + 'px';
     this.max = Math.max(0, this.textEl.offsetHeight - vh);
     const p = this.pos; this.pos = -1;
     if (p >= 0) this.render(p);
@@ -379,7 +421,7 @@ export class Stage {
 
   // Scroll position that puts an element (inside the text) on the reading line.
   posFor(el) {
-    return el.offsetTop + el.offsetHeight / 2 - this.markerY;
+    return el.offsetTop + el.offsetHeight / 2 - (this.markerY - this.viewTop);
   }
 
   setCountdown(n) {

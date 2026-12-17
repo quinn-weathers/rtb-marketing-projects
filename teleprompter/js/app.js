@@ -524,12 +524,9 @@ function fillStyle() {
     const k = seg.dataset.seg;
     for (const b of $$('button', seg)) b.setAttribute('aria-pressed', String(String(settings[k]) === b.dataset.v));
   }
-  // Stop line slider: stopPos is stored from the top; from the bottom it shows the covered part.
-  const fromBottom = settings.stopFrom !== 'top';
+  // Bottom stop line: stopPos is stored from the top; the slider shows the part covered at the bottom.
   const sp = $('#s-stopPos');
-  sp.min = fromBottom ? 0 : 30; sp.max = fromBottom ? 70 : 100;
-  sp.value = fromBottom ? 100 - settings.stopPos : settings.stopPos;
-  $('#stopPosLabel').textContent = fromBottom ? 'Stop line from bottom' : 'Stop line from top';
+  sp.value = 100 - settings.stopPos;
   $('#stopPosOut').textContent = `${sp.value}%`;
   for (const o of $$('[data-out]')) {
     const k = o.dataset.out, v = settings[k];
@@ -559,7 +556,7 @@ function bindStyle() {
   }
   $('#s-stopPos').addEventListener('input', (e) => {
     const v = Number(e.target.value);
-    settings.stopPos = settings.stopFrom === 'top' ? v : 100 - v;
+    settings.stopPos = 100 - v;
     applySettings();
   });
   for (const seg of $$('[data-seg]')) {
