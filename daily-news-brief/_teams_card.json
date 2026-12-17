@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Wednesday, December 16, 2026",
+            "text": "RTB · 2A DAILY INTEL · Thursday, December 17, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "North Carolina’s permitless-carry override failed in the House; Ohio’s last scheduled session day is today, with no override vote announced.",
+            "text": "Ohio’s carry-at-18 override fell one vote short in the House; the Supreme Court agreed to decide whether magazine limits are constitutional.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "North Carolina’s House voted 64–53 Tuesday to override the SB 50 veto, short of the 70 needed; a permit is still required to carry concealed there. Ohio leaders have not said whether they will try to override the SB 278 veto on the final scheduled day.",
+            "text": "Ohio’s Senate voted 22–9 to override the SB 278 veto, but the House vote failed 59–36, one short of 60; the veto stands. The Supreme Court granted New Jersey’s Davenport petition on magazine limits only; the limit stays enforceable for now.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. Ohio SB 278: last scheduled session day today",
-                "value": "Heat 96 ▶"
+                "title": "1. SCOTUS grants NJ magazine-limit case (Davenport)",
+                "value": "Heat 95 ▲▲▲"
               },
               {
-                "title": "2. North Carolina SB 50 override fails, 64–53",
-                "value": "Heat 88 ▲▲"
+                "title": "2. Ohio SB 278 override fails in House, 59–36",
+                "value": "Heat 94 ▶"
               },
               {
-                "title": "3. Milwaukee armed bystander; volunteer guard killed",
-                "value": "Heat 86 ▼▼"
+                "title": "3. National parks allow lawful carry in visitor centers",
+                "value": "Heat 89 ▲▲"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• N. Carolina: SB 50 override fails 64–53 (70 needed); permits still required\n• Ohio: last scheduled session day today; leaders silent on SB 278 override\n• Tennessee: “going armed” law struck for plaintiffs only; parks ban upheld\n• Congress: H.R. 11066 mass-shooter study bill draws coverage; no action",
+            "text": "• Ohio: SB 278 override fails in the House, 59–36 (60 needed)\n• SCOTUS: magazine-ban case granted; NJ limit stays in force for now\n• National parks: lawful carry allowed in visitor centers; offices excluded\n• Minnesota: murder charge in killing of a permit holder by federal agent",
             "wrap": true
           }
         ],
