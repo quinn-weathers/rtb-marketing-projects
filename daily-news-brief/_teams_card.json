@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Thursday, December 17, 2026",
+            "text": "RTB · 2A DAILY INTEL · Friday, December 18, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "Ohio’s carry-at-18 override fell one vote short in the House; the Supreme Court agreed to decide whether magazine limits are constitutional.",
+            "text": "The Justice Department opened civil-rights probes into two New Jersey police departments over permit delays; the national-parks carry change reached mainstream coverage.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "Ohio’s Senate voted 22–9 to override the SB 278 veto, but the House vote failed 59–36, one short of 60; the veto stands. The Supreme Court granted New Jersey’s Davenport petition on magazine limits only; the limit stays enforceable for now.",
+            "text": "DOJ’s Second Amendment Section opened probes into Paterson and Passaic police over permit delays on 12/16; no findings yet, and NJ permit rules are unchanged. The NPS change letting lawful carriers into park visitor centers ran in the NYT News Service, Washington Times and ABC.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. SCOTUS grants NJ magazine-limit case (Davenport)",
-                "value": "Heat 95 ▲▲▲"
-              },
-              {
-                "title": "2. Ohio SB 278 override fails in House, 59–36",
+                "title": "1. SCOTUS Davenport magazine case: docket unchanged",
                 "value": "Heat 94 ▶"
               },
               {
-                "title": "3. National parks allow lawful carry in visitor centers",
-                "value": "Heat 89 ▲▲"
+                "title": "2. National parks allow lawful carry in visitor centers",
+                "value": "Heat 91 ▲"
+              },
+              {
+                "title": "3. Ohio session closes; SB 214 effective Feb 23",
+                "value": "Heat 90 ▼"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• Ohio: SB 278 override fails in the House, 59–36 (60 needed)\n• SCOTUS: magazine-ban case granted; NJ limit stays in force for now\n• National parks: lawful carry allowed in visitor centers; offices excluded\n• Minnesota: murder charge in killing of a permit holder by federal agent",
+            "text": "• New Jersey: DOJ probes Paterson and Passaic police over permit delays\n• National parks: carry change picked up by NYT, Washington Times, ABC\n• Ohio: SB 278 dead; SB 214 suppressor/SBR change effective Feb 23\n• Queens: licensed carrier shoots two armed-robbery suspects",
             "wrap": true
           }
         ],
