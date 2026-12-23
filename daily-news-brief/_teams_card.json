@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Tuesday, December 22, 2026",
+            "text": "RTB · 2A DAILY INTEL · Wednesday, December 23, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "USCCA announced counseling after a self-defense incident as a membership benefit; an Oregon jury acquitted a man on all counts in a self-defense retrial.",
+            "text": "A federal judge declined to block Maryland’s pistol sales ban, so it starts 1 January; State Police say tomorrow is the last day to apply for a covered pistol.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "USCCA’s release describes up to 10 clinician sessions through CuraLinc; its site says every membership includes them. Separately, a Bend, Oregon jury cleared a man on all counts after his 2022 conviction was overturned over self-defense instructions.",
+            "text": "The ruling is not a final decision on the law, and current lawful owners may keep their pistols. State Police also took the Glock 42, 43, 43X and 48 off the prohibited list on Monday.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. SCOTUS Davenport magazine case: docket unchanged",
-                "value": "Heat 93 ▼"
+                "title": "1. Maryland pistol sales ban: judge declines to block it",
+                "value": "Heat 93 ▲▲▲"
               },
               {
-                "title": "2. S. 6055 gun-licensing bill filed as Congress ends",
-                "value": "Heat 92 ▲▲"
+                "title": "2. SCOTUS Davenport magazine case: docket unchanged",
+                "value": "Heat 91 ▼"
               },
               {
-                "title": "3. National parks: visitor-center carry coverage",
-                "value": "Heat 88 ▼"
+                "title": "3. S. 6055 gun-licensing bill: no path before Jan 3",
+                "value": "Heat 90 ▼"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• USCCA: up to 10 counseling sessions after an incident\n• Oregon: Bend jury acquits on all counts in self-defense retrial\n• Congress: S. 6055 licensing bill filed; no path before Jan 3\n• Maryland: “convertible pistol” sales ban starts Jan 1",
+            "text": "• Maryland: pistol sales ban starts Jan 1; apply-by date is Dec 24\n• Supreme Court: New York park-carry case is fully briefed\n• Tennessee: renters' firearm protections start Jan 1\n• Baton Rouge: police call barbershop shooting self-defense",
             "wrap": true
           }
         ],
