@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Wednesday, December 23, 2026",
+            "text": "RTB · 2A DAILY INTEL · Tuesday, December 29, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "A federal judge declined to block Maryland’s pistol sales ban, so it starts 1 January; State Police say tomorrow is the last day to apply for a covered pistol.",
+            "text": "New gun laws take effect in several states on Friday, led by Maryland’s pistol sales ban; Virginia owners need a clear answer on a rifle-ban injunction dated to 31 December.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "The ruling is not a final decision on the law, and current lawful owners may keep their pistols. State Police also took the Glock 42, 43, 43X and 48 off the prohibited list on Monday.",
+            "text": "Maryland bars sales of listed pistols from Friday, and current lawful owners may keep theirs. In Virginia, reports conflict on whether a block on the state’s rifle and magazine ban lasts past December 31, so confirm before publishing.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. Maryland pistol sales ban: judge declines to block it",
-                "value": "Heat 93 ▲▲▲"
+                "title": "1. Maryland pistol sales ban starts Friday",
+                "value": "Heat 92 ▼"
               },
               {
-                "title": "2. SCOTUS Davenport magazine case: docket unchanged",
-                "value": "Heat 91 ▼"
+                "title": "2. House bill: 1,000% tax on many semi-autos, magazines",
+                "value": "Heat 91 ▲▲▲"
               },
               {
-                "title": "3. S. 6055 gun-licensing bill: no path before Jan 3",
-                "value": "Heat 90 ▼"
+                "title": "3. SCOTUS Davenport magazine case: experts split",
+                "value": "Heat 88 ▼"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• Maryland: pistol sales ban starts Jan 1; apply-by date is Dec 24\n• Supreme Court: New York park-carry case is fully briefed\n• Tennessee: renters' firearm protections start Jan 1\n• Baton Rouge: police call barbershop shooting self-defense",
+            "text": "• Maryland: pistol sales ban starts Friday, January 1\n• US House: 1,000% gun and magazine tax bill expires Sunday\n• Supreme Court: New York park-carry case set for Jan 8 conference\n• Virginia: rifle-ban injunction carries a Dec 31 date; status unclear",
             "wrap": true
           }
         ],
