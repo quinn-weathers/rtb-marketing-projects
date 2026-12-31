@@ -14,20 +14,20 @@
             "size": "Small",
             "weight": "Bolder",
             "color": "Warning",
-            "text": "RTB · 2A DAILY INTEL · Wednesday, December 30, 2026",
+            "text": "RTB · 2A DAILY INTEL · Thursday, December 31, 2026",
             "spacing": "None"
           },
           {
             "type": "TextBlock",
             "size": "Large",
             "weight": "Bolder",
-            "text": "Virginia’s rifle-ban block is reported to hold past Thursday under a second court order, and new gun laws start Friday in Maryland, Tennessee, California and other states.",
+            "text": "Maryland’s pistol sales ban and other new gun laws start tomorrow, and the first of Virginia’s two rifle-ban court orders reaches its end date today.",
             "wrap": true,
             "spacing": "Small"
           },
           {
             "type": "TextBlock",
-            "text": "One Virginia injunction carries a December 31 date, but a second statewide order is reported to run until after the Supreme Court rules on AR-15 bans. We have not read that order, so have legal confirm before publishing.",
+            "text": "Virginia’s first order runs through today or until the court acts; a second statewide order is reported to continue until after the Supreme Court rules on AR-15 bans. We have not read the orders, so have legal confirm before publishing.",
             "wrap": true,
             "spacing": "Small"
           },
@@ -43,16 +43,16 @@
             "type": "FactSet",
             "facts": [
               {
-                "title": "1. Maryland pistol sales ban starts Friday",
-                "value": "Heat 93 ▲"
+                "title": "1. Maryland pistol sales ban starts tomorrow",
+                "value": "Heat 94 ▲"
               },
               {
                 "title": "2. House bill: 1,000% tax on many semi-autos, magazines",
-                "value": "Heat 90 ▼"
+                "value": "Heat 88 ▼"
               },
               {
-                "title": "3. SCOTUS Davenport magazine case: no new filings",
-                "value": "Heat 86 ▼"
+                "title": "3. Virginia: first rifle-ban injunction’s end date is today",
+                "value": "Heat 85 ▲▲"
               }
             ]
           },
@@ -67,7 +67,7 @@
           {
             "type": "TextBlock",
             "size": "Small",
-            "text": "• Virginia: second order reported to keep rifle ban blocked\n• Maryland: pistol sales ban starts Friday, January 1\n• Tennessee: renters’ firearm protections start Friday\n• US House: Cuba war-powers vote planned for January 5",
+            "text": "• Virginia: first injunction’s end date is today; second reported to hold\n• Maryland: pistol sales ban starts tomorrow, January 1\n• Ohio: gun-rights restoration and penalties bill signed\n• Justice Dept: 500 rights-restoration places open Monday, $30 fee",
             "wrap": true
           }
         ],
